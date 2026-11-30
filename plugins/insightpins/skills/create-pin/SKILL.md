@@ -173,6 +173,8 @@ then continue once it's connected. You can still draft the copy without it.
    photos only with those templates, and only photos that clearly belong together.
    For an uploaded photo there are no `image_details`: the upload result gives its `width` and
    `height`, so judge its shape from those.
+   When the user gives several photos, use all of them or ask before leaving one out, and never say
+   the pin uses more photos than you passed (`PHOTOS_REPEATED` tells you when boxes repeat one).
 
 7. **Check quota before more than one render.** Call `get_quota` when making variations or when a
    render failed for limits. Tell the user how many renders a plan will use if they're running low.
@@ -235,6 +237,11 @@ then continue once it's connected. You can still draft the copy without it.
    the preview shows the subject cut off. Judge by the preview, and never re-render twice for the
    same warning.
    Fix the one thing that's wrong and keep the rest. Don't re-render for taste alone unless the user asks.
+   **Fix for free when you can:** a correction that changes only the photo controls, text sizes,
+   `overlay_strength` or palette goes through `fix_of` with the pin's `render_id` (within 30
+   minutes, 2 per pin), and a subject cut off in the preview is moved with `image_shift`, not a
+   guessed `image_focus`. See "Free fixes" in `render-warnings.md`. Check the new preview before you
+   say a fix worked.
 
 10. **Report** (keep it short):
     - the image link from the latest render and its `edit_url` (opens the pin on insightpins.com

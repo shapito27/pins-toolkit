@@ -208,6 +208,22 @@ Services in section 1, with their daily render limits.
 - **Withdraw or delist:** **Withdraw submission** while in review; **Delist plugin** from the page
   menu once live. **Relist plugin** brings it back (as a request).
 
+## The November 18 directory check (version 1.0.9)
+
+The portal fetched 1.0.9 (38 files, 515.1 kB) on 2026-10-12; validation and the security scan passed.
+On 2026-11-18 the directory policy blocked it:
+
+| Finding | What it means | What we did |
+| - | - | - |
+| **Plugin not fully checked** (`LOCAL_CODE_NOT_CHECKED`), blocking | The scan didn't confirm it read every file. The only local code is the two Python scripts in `pinterest-bulk-csv` (standard library, no network, no environment reads). The portal's own advice: a new check is often all it needs | 1.0.10 is a new commit, so pushing it to `main` triggers a new check. If it isn't picked up, select **Submit latest version**. If the next check says the same, wait and try again later, as the portal says; if it keeps failing, ask Anthropic support with the note from step 4 above |
+| **Unrecognized field in `plugin.json`** (`UNKNOWN_KEY`), 4 findings | `documentationUrl`, `privacyPolicyUrl`, `supportUrl` and `termsOfServiceUrl` are listing fields that only the directory reads; Claude Code ignores them at load time. The portal says "No action needed" for each | Kept: removing them would empty the listing's links. Both legal pages on insightpins.com cover the Pin Generator and the connector |
+| Images and fonts passed without a code check (`ASSETS_PASSED_UNREAD`), note | The icon and three README images were accepted as images | Nothing to do |
+
+1.0.10 also brings the skills up to the server of 2026-11-30: free fixes (`fix_of`), `image_shift` and
+`shift_from`, several photos per upload (`count`), `self_upload`, the `LINK_USED` and `DUPLICATE`
+answers, `upload_attached_image` (left to apps that pass attachments as files), the `PHOTOS_REPEATED`
+warning, and the recipe-card site-name row of the colour map.
+
 ## Listing copy (for reference)
 
 **Name:** InsightPins

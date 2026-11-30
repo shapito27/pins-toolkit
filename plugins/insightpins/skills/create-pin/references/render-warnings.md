@@ -2,7 +2,9 @@
 
 `render_pin` returns a `warnings` list when something may be wrong. Each has a `code` and a
 `message`. Every render counts against the daily limit, so re-render only when a warning shows a
-real problem in the preview, and never twice for the same warning.
+real problem in the preview, and never twice for the same warning. When the fix changes only the
+photo controls, the text sizes, `overlay_strength` or the palette, pass `fix_of` with the pin's
+`render_id` so it doesn't use a render (see "Free fixes" below).
 
 | Code | What it means | What to do |
 | - | - | - |
@@ -16,6 +18,7 @@ real problem in the preview, and never twice for the same warning.
 | `SUBTITLE_HIDDEN` | The template has no subtitle, so the description isn't shown. | Expected if you chose that template on purpose; otherwise pick one with `supports_subtitle: true`. No re-render needed just for this. |
 | `IMAGE_IGNORED` | The template has no photo (`uses_photo: false`). | Expected for text-only templates. |
 | `EXTRA_IMAGES_IGNORED` | Extra photos were sent to a one-photo template. | Use a template with `uses_extra_images: true`, or leave the extras out next time. |
+| `PHOTOS_REPEATED` | Some photo boxes show the same photo: too few photos for the template, or one given twice. | In the report, say how many different photos the pin shows, never more. If the user has more photos, add them; otherwise it is fine to keep, or pick a template with fewer photo boxes. |
 | `LAYOUT_UNSETTLED` | The title size hadn't settled when the pin was captured. | Re-render only if the preview looks wrong. |
 | `OVERLAY_LOW_CONTRAST` | `overlay_strength` is below 60 on a template whose text sits on the overlay, so the text may be hard to read on this photo. | Check the title and site name in the preview; if they are hard to read, raise `overlay_strength` (or leave it at 100). |
 | `LOW_CONTRAST` | The title, subtitle or button is below 3:1 contrast on the chosen palette. The message names the element, the ratio and up to five palettes that work with the template (worked out with the same elements shown). | Re-render once with a palette the message names, or one from the template's `readable_palettes`. If the user chose the palette, keep it: hide what fails (`show_cta: false` for the button, `show_description: false` for the subtitle) or switch to a template whose `readable_palettes` has it, and tell them why. A failing title can only be fixed by another palette or template. |
@@ -23,6 +26,26 @@ real problem in the preview, and never twice for the same warning.
 
 `image_focus`, `image_zoom` and `image_fit` apply to every photo in the pin and are meant for
 single-photo templates; `side-panels` and the two lower `lifestyle-collage` tiles ignore them.
+
+## Free fixes
+
+Every render result has a `render_id`. To correct a defect in a pin you made in the last 30
+minutes, render again with `fix_of` set to that `render_id` and every other argument the same: the
+re-render is free when it changes only `image_focus`, `image_zoom`, `image_fit`, the text sizes,
+`overlay_strength` or `palette_id`. The server allows 2 free fixes per pin and 10 a day, marks a
+free one with `free_fix: true`, and refuses without charging when the change is not a fix. Use it
+for your own corrections, not for variants the user asks for: a new template, text or photo is a
+new pin, and a normal render.
+
+**Moving the subject.** When the preview shows the subject cut off, pass `image_shift` with
+`fix_of` instead of guessing a new `image_focus`: fractions of the frame, judged from the preview
+(a bowl cut off at the bottom needs `{ "y": -0.15 }`; negative y moves the subject up, positive x
+moves it right). Always measure from the newest render of the pin. `image_shift_applied` says how
+far it moved; when it is less than asked, the photo's edge stopped it, so add `image_zoom` (120-150)
+in the same call. `photo_window` in the result says which part of the photo shows. Don't nudge a
+subject with `image_focus` `top`, `bottom`, `left` or `right`: they jump to the photo's edge. If
+`fix_of` is refused (too old, or the pin's free fixes are used), pass the same `render_id` as
+`shift_from` instead: that is a normal render and uses one from the limit.
 
 `LOW_CONTRAST` judges only the title, subtitle and button against the palette's colours.
 The site name, small labels (a category or badge) and any text that sits on the photo are not

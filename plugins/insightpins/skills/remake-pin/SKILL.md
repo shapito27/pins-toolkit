@@ -46,7 +46,8 @@ works about that pin's style and fixes what doesn't.
    (choose a palette from the template's `readable_palettes` in `list_templates`),
    cleaner hierarchy, better photo, a real number, a clearer promise.
 
-7. **Render** with `render_pin` and check the preview. Re-render only for real defects.
+7. **Render** with `render_pin` and check the preview. Re-render only for real defects, through
+   `fix_of` when the fix is only the palette, text sizes or photo crop (free; see `create-pin`).
 
 8. **Report**:
    - image link and `edit_url`; template, palette and font used;

@@ -619,8 +619,8 @@ class McpMocksTest(unittest.TestCase):
         tools = json.loads(read(os.path.join(EVALS, "mocks", "insightpins", "_tools.json")))["tools"]
         names = sorted(t["name"] for t in tools)
         self.assertEqual(names, sorted(["extract_url", "list_templates", "preview_templates", "list_styles", "get_quota",
-                                        "render_pin", "upload_image", "create_upload_link",
-                                        "get_upload"]))
+                                        "render_pin", "upload_image", "upload_attached_image",
+                                        "create_upload_link", "get_upload"]))
         render = next(t for t in tools if t["name"] == "render_pin")["inputSchema"]["properties"]
         self.assertIn("auto", render["image_focus"]["anyOf"][0]["enum"])
         self.assertEqual((render["overlay_strength"]["minimum"], render["overlay_strength"]["maximum"]),
