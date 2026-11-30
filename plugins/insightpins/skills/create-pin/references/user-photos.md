@@ -23,10 +23,16 @@ message as the link. Their request to use the photo is their go-ahead; you don't
 ## How to upload
 
 1. **You can read the file and run commands** (Claude Code, Cowork, Codex; the user gave a file
-   path or the file is in the working folder): call `create_upload_link` and send the file the way
-   its result explains. If that fails (no network, the command isn't allowed), use step 2 with the
-   same link, and include the 7-day notice in that message even though you meant to send the file
-   yourself.
+   path, the file is in the working folder, or the app saved the photo they attached as a file you
+   can read): call `create_upload_link` with `self_upload: true` and send the file the way its
+   result explains. A send that answers that the link was already used (`LINK_USED`) means the
+   photo is already there. If the send fails or its answer is unclear, call `get_upload` with that
+   `upload_id` before making a new link: `ready` means the photo arrived; `waiting` means it didn't,
+   so send it once more to the same link. If sending isn't possible (no network, the command isn't
+   allowed, the app's network settings refuse the upload host), use step 2 with the same link, and
+   include the 7-day notice in that message even though you meant to send the file yourself. If
+   the network refused it, say once that allowing that host in the app's network settings lets you
+   upload photos directly next time.
 2. **You can't read the file** (a photo pasted into a chat, or into the terminal): call
    `create_upload_link`, give the user its `upload_page_url` exactly as returned (never change its
    domain or path) together with the 7-day notice above,
@@ -37,7 +43,24 @@ message as the link. Their request to use the photo is their go-ahead; you don't
    - `expired`: links work for 15 minutes, once; make a new one.
    Never call `get_upload` in a loop while you wait.
 4. `upload_image` (the file as base64 text) is only for small images you already have as base64:
-   a large photo costs a huge amount of text. Prefer the link.
+   a large photo costs a huge amount of text. Prefer the link. Never write a photo out as base64
+   from what you see in the chat.
+5. `upload_attached_image` is for apps that hand chat attachments to tools as files (ChatGPT). In
+   Claude and Codex, use the link.
+
+## Several photos
+
+Collage templates take more than one photo (`photo-stack` and `photo-quad` show four). Pass `count`
+(1-4) to `create_upload_link` to get one link per photo in `links`; each link takes one photo, and
+the links are interchangeable, so don't tell the user which link is for which photo. When the user
+says "photos" but not how many, ask how many first. The main photo goes in `image_url`, the others
+in `additional_image_urls`, in order. Use every photo the user gave, or ask before leaving one out,
+and keep count by `upload_id` so you never say the pin uses more photos than you passed. To use a
+photo uploaded earlier, say so and ask only for the others.
+
+An upload link that answers `DUPLICATE` means the same photo was uploaded in the last hour: use the
+`upload_id` it gives (`duplicate_of`) and its `image_url`. That link stays open for another photo.
+`upload_image` answers the same case as a success with `duplicate_of`: use the upload it names.
 
 Never put a guessed or local path in `image_url`, and never render with the photo before an upload
 has returned its `image_url`.

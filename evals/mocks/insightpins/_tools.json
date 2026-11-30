@@ -88,7 +88,7 @@
   },
   {
    "name": "render_pin",
-   "description": "Render a 1000x1500 Pinterest pin and return a preview plus a link to the full image (JPEG by default). The link expires after 7 days. The result also has an edit_url. When a short title looks small for its space, re-render with text_size \"auto\". When a photo is cropped badly or too small in its frame, re-render with image_focus, image_zoom or image_fit \"contain\". Counts against the daily render limit; failed renders are not counted. The result has a warnings list (each with a code and a message) when something looks wrong. Read it, but re-render only when a warning matters. Codes: TITLE_CLAMPED, DESCRIPTION_CUT, LIST_ITEMS_CUT, IMAGE_CROPPED, IMAGE_UPSCALED, TITLE_SHRUNK, TITLE_SMALL, SUBTITLE_HIDDEN, EXTRA_IMAGES_IGNORED, IMAGE_IGNORED, LAYOUT_UNSETTLED. When a photo looks washed out or too dark under the template's colour overlay, re-render with overlay_strength (0-100). IMAGE_CROPPED is raised only while image_focus is the default centre or \"auto\". overlay_strength adds OVERLAY_IGNORED and OVERLAY_LOW_CONTRAST. LOW_CONTRAST means the title, subtitle or button is hard to read on the chosen palette; its message names palettes that work with the template. For numbered-steps and checklist, pass the list itself as list_items (one short line per item, no numbering) rather than in the description; LIST_ITEMS_CUT says which items were left off or cut.",
+   "description": "Render a 1000x1500 Pinterest pin and return a preview plus a link to the full image (JPEG by default). The link expires after 7 days. The result also has an edit_url. When a short title looks small for its space, re-render with text_size \"auto\". When a photo is cropped badly or too small in its frame, re-render with image_focus, image_zoom or image_fit \"contain\". Counts against the daily render limit; failed renders are not counted. The result has a warnings list (each with a code and a message) when something looks wrong. Read it, but re-render only when a warning matters. Codes: TITLE_CLAMPED, DESCRIPTION_CUT, LIST_ITEMS_CUT, IMAGE_CROPPED, IMAGE_UPSCALED, TITLE_SHRUNK, TITLE_SMALL, SUBTITLE_HIDDEN, EXTRA_IMAGES_IGNORED, PHOTOS_REPEATED, IMAGE_IGNORED, LAYOUT_UNSETTLED. When a photo looks washed out or too dark under the template's colour overlay, re-render with overlay_strength (0-100). IMAGE_CROPPED is raised only while image_focus is the default centre or \"auto\". overlay_strength adds OVERLAY_IGNORED and OVERLAY_LOW_CONTRAST. LOW_CONTRAST means the title, subtitle or button is hard to read on the chosen palette; its message names palettes that work with the template. For numbered-steps and checklist, pass the list itself as list_items (one short line per item, no numbering) rather than in the description; LIST_ITEMS_CUT says which items were left off or cut. To correct a defect in a pin you made in the last 30 minutes, pass fix_of with its render_id: the re-render is free when it changes only image_focus, image_zoom, image_fit, the text sizes, overlay_strength or palette_id (at most 2 fixes per pin and 10 per day; the server checks, and refuses without charging otherwise). To move the subject you see in a preview, re-render with fix_of and image_shift instead of guessing image_focus; when fix_of is refused, pass the same render_id as shift_from (a normal, charged render). PHOTOS_REPEATED means some photo boxes show the same photo: say how many different photos the pin shows, never more.",
    "inputSchema": {
     "type": "object",
     "required": [
@@ -347,6 +347,32 @@
        "maxLength": 80
       },
       "description": "numbered-steps and checklist only. The items of the list, in order, one short line each with no numbering or bullets (the template draws its own; one leading \"1.\" or \"-\" is removed). Best 3-6 items of up to 45 characters; up to 7 items of 80 characters are accepted, but not all of them always fit: with the button shown numbered-steps fits 6 at the default text size, both fit 5 at text_size 130 and fewer above, and LIST_ITEMS_CUT reports any item left off or cut. Replaces the description on these templates; do not combine it with show_description: false."
+     },
+     "image_shift": {
+      "type": "object",
+      "properties": {
+       "x": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1
+       },
+       "y": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1
+       }
+      },
+      "description": "With fix_of or shift_from: move the picture of that render inside its frame, as fractions of the frame, judged from its preview. Negative y moves the subject up, positive y down; positive x moves it right. Not with image_focus."
+     },
+     "shift_from": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The render_id image_shift is measured from when you do not pass fix_of (a normal, charged render)."
+     },
+     "fix_of": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The render_id of a pin you just made, to re-render it for free to correct a defect. Only image_focus, image_zoom, image_fit, the text sizes, overlay_strength and palette_id may differ."
      }
     }
    }
@@ -375,11 +401,55 @@
    }
   },
   {
-   "name": "create_upload_link",
-   "description": "Use when the user has a photo you cannot read as a file (for example one pasted into the chat). Returns a page where the user uploads it. Give the user upload_page_url, ask them to tell you when it is done, then call get_upload. If you can run shell commands and can read the file, instead POST it to upload_api_url as multipart with fields \"token\" and \"file\" (curl_example shows how). The link works once, for 15 minutes. JPEG, PNG or WebP, up to 4.5 MB.",
+   "name": "upload_attached_image",
+   "description": "Upload a photo the user attached to the chat, when this app passes attachments to tools as files (ChatGPT does; Claude and Codex do not, so there use create_upload_link). Returns image_url. JPEG, PNG or WebP, up to 10 MB. Only the app fills in file.",
    "inputSchema": {
     "type": "object",
-    "properties": {}
+    "properties": {
+     "file": {
+      "type": "object",
+      "properties": {
+       "download_url": {
+        "type": "string"
+       },
+       "file_id": {
+        "type": "string"
+       },
+       "mime_type": {
+        "type": "string"
+       },
+       "file_name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "download_url",
+       "file_id"
+      ]
+     }
+    },
+    "required": [
+     "file"
+    ]
+   }
+  },
+  {
+   "name": "create_upload_link",
+   "description": "Use when the user wants to use their own photo and you cannot read it as a file or pass it to upload_attached_image: call it straight away. Returns a page where the user uploads it. Give the user upload_page_url, ask them to tell you when it is done, then call get_upload. If you can run shell commands and can read the file, instead POST it to upload_api_url as multipart with fields \"token\" and \"file\" (curl_example shows how), and pass self_upload: true. If a POST fails or its answer is unclear, call get_upload with that upload_id before anything else: a link that answers LINK_USED already holds the photo. A DUPLICATE answer means that photo was already uploaded: use the earlier upload_id it gives (duplicate_of). The link works once, for 15 minutes. JPEG, PNG or WebP, up to 4.5 MB. For several photos at once, pass count: you get that many links in links, one per photo.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "description": "How many photos to collect, 1-4 (default 1). Each needs its own link."
+     },
+     "self_upload": {
+      "type": "boolean",
+      "description": "true when you will POST the files yourself (you can read them and run shell commands)."
+     }
+    }
    }
   },
   {

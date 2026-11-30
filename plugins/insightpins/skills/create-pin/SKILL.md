@@ -173,6 +173,8 @@ then continue once it's connected. You can still draft the copy without it.
    photos only with those templates, and only photos that clearly belong together.
    For an uploaded photo there are no `image_details`: the upload result gives its `width` and
    `height`, so judge its shape from those.
+   When the user gives several photos, use all of them or ask before leaving one out, and never say
+   the pin uses more photos than you passed (`PHOTOS_REPEATED` tells you when boxes repeat one).
 
 7. **Check quota before more than one render.** Call `get_quota` when making variations or when a
    render failed for limits. Tell the user how many renders a plan will use if they're running low.
@@ -203,7 +205,7 @@ then continue once it's connected. You can still draft the copy without it.
    person in a wide photo. When a landscape or square photo goes into a tall frame and you don't know
    where the subject is, use `image_focus: "auto"`: the server finds the busiest, most colourful area
    and returns the point it used as `image_focus_used`. If the preview shows it picked the wrong
-   part, set the point yourself.
+   part, move it with `image_shift` and `fix_of` (step 9) rather than guessing a new point.
    **Overlay strength**: templates whose `overlay` in `list_templates` is `decor` or `text` lay a
    colour over the photo. If the preview shows the photo washed out or too dark under it, set
    `overlay_strength` (0-100, 100 is the design; it can only fade the overlay). Where text sits on the
@@ -211,7 +213,8 @@ then continue once it's connected. You can still draft the copy without it.
    (`OVERLAY_LOW_CONTRAST`). On templates with `overlay: "none"` it does nothing.
    **If the tool refuses these options** (an app that still has older tool definitions), leave out
    what it refuses: use `text_size` 130-160 instead of "auto", pick a template whose frame matches the
-   photo's shape instead of `image_focus`, and skip `overlay_strength`.
+   photo's shape instead of `image_focus`, and skip `overlay_strength`. Without `fix_of` or
+   `image_shift`, correct a defect with a normal re-render (a set `image_focus` for a cut-off subject).
 
 9. **Check the preview and the warnings.** The preview image is about 200x300, roughly how the pin
    looks in a phone feed, so use it as the thumbnail test against the `pin-design` checklist. Then
@@ -235,6 +238,11 @@ then continue once it's connected. You can still draft the copy without it.
    the preview shows the subject cut off. Judge by the preview, and never re-render twice for the
    same warning.
    Fix the one thing that's wrong and keep the rest. Don't re-render for taste alone unless the user asks.
+   **Fix for free when you can:** a correction that changes only the photo controls, text sizes,
+   `overlay_strength` or palette goes through `fix_of` with the pin's `render_id` (within 30
+   minutes, 2 per pin), and a subject cut off in the preview is moved with `image_shift`, not a
+   guessed `image_focus`. See "Free fixes" in `render-warnings.md`. Check the new preview before you
+   say a fix worked.
 
 10. **Report** (keep it short):
     - the image link from the latest render and its `edit_url` (opens the pin on insightpins.com
