@@ -15,7 +15,8 @@ publishes and schedules the pins. You never publish anything.
   user uploads the finished file.
 - Never ask for the user's Pinterest password.
 - Never invent image URLs, board names, links or facts in descriptions. Ask.
-- Count characters, convert dates and quote fields with code, not by eye.
+- Count characters, check and convert dates and quote fields with code, not
+  by eye.
   Where you can run code (Claude Code, Cowork, Codex, the code sandbox on
   claude.ai), write a short program for this file now: Python's standard
   library is enough (`csv` to read and write, `datetime` and `zoneinfo` for
@@ -94,8 +95,9 @@ file with code:
 - **Times.** A pin with its own time keeps it. Spread the others over the
   chosen days: each day gets an even share (counts differ by at most one), and
   two pins with the same link go on different days when there is room. Within
-  a day, space the pins evenly across the time window, rounded to 5 minutes,
-  keeping the user's order.
+  a day, keep the user's order and put pin j of k (from 0) at window start +
+  (j + 0.5) x window length / k, rounded to 5 minutes: one pin a day sits in the
+  middle of the window, never at its start or end.
 - **UTC.** Convert each local time with that date's own offset (`zoneinfo`), so
   a daylight-saving change inside the range is right. A local time that doesn't
   exist (clocks go forward) moves one hour later; a time that happens twice

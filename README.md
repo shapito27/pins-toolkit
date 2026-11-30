@@ -63,7 +63,7 @@ codex mcp login insightpins
 claude plugin validate ./plugins/insightpins
 claude plugin validate .
 python3 -m unittest discover -s tests          # directory checks, file types, contrast table, CSV rules, graders
-claude plugin eval . --no-publish --scaffold --allow-tools Bash
+claude plugin eval . --no-publish --scaffold --allow-tools Bash Write
 ```
 
 `tests/test_plugin.py` checks what the directory's validator checks (manifest, icon, privacy URL,
