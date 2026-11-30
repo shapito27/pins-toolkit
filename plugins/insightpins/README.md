@@ -168,11 +168,11 @@ insightpins.com; see the website for current plans.
 
 ## Data handling
 
-This plugin contains instructions (skills and commands), a connector reference, and two Python
-scripts in the `pinterest-bulk-csv` skill (`build_csv.py`, `check_csv.py`). Claude runs those scripts
-only when you ask it to build or check a bulk upload CSV. They use only Python's standard library,
-read and write the CSV and JSON files you work with, and make no network requests: your CSV is not
-sent to InsightPins or anywhere else. Nothing else in the plugin runs code. When you ask for one of
+This plugin contains only instructions (skills and commands, as Markdown) and a connector
+reference; it ships no scripts or programs. When you ask it to build or check a bulk upload CSV and
+Claude can run code, Claude writes a short program for your file on the spot, using only Python's
+standard library, reading and writing the files you work with and making no network requests: your
+CSV is not sent to InsightPins or anywhere else. When you ask for one of
 your photo files to go on a pin, Claude may run one command that sends that file to
 `app.insightpins.com`, following the upload tool's own instructions; Claude Code asks before running
 it unless you have allowed such commands.

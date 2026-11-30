@@ -224,6 +224,24 @@ On 2026-11-18 the directory policy blocked it:
 answers, `upload_attached_image` (left to apps that pass attachments as files), the `PHOTOS_REPEATED`
 warning, and the recipe-card site-name row of the colour map.
 
+## 1.0.10 refused: no scripts from unverified organizations (2026-11-30)
+
+The re-check of 1.0.10 got further than 1.0.9 and was **refused by directory policy**: "Files outside
+the allowed list accepted only from Verified organizations" (`LOCAL_CODE_FILE_TYPE`, "this finding is
+about `.py` files"). The directory takes only Markdown, text, JSON, YAML and PNG, JPEG, GIF, WebP or
+ICO images from an organization Anthropic hasn't verified. The submitted folder is
+`plugins/insightpins` (38 files, the portal's count), and its only other files were the two bulk CSV
+scripts. The published version was not affected.
+
+| Finding | What we did (1.0.12) |
+| - | - |
+| `LOCAL_CODE_FILE_TYPE`, refused | Moved `check_csv.py` and `build_csv.py` to the repo's `scripts/bulk-csv/`, out of the plugin. The skill now has `checks.md` (every check, with its code) and the build rules in `SKILL.md`; Claude writes a short program for the file where it can run code, or checks by hand, and sends the user to the web checker. `test_only_file_types_the_directory_accepts` fails for any other file type, a `#!` first line, or a `CLAUDE.md`/`AGENTS.md` |
+| "Contains a download-and-run command", `assets/example-pins.jpg`, warning | The file had no metadata or text: its compressed pixels held the bytes `ZShn`, which read as `zsh`, a shell. Saved again (JPEG quality 85, progressive; no visible change) without it, and `before-after.jpg` too (its bytes held `ieX`, PowerShell's `iex`) |
+| `UNKNOWN_KEY` x4 | Listing fields, no action needed (as before) |
+
+The other way past the first finding is to become a Verified organization (the portal's Help &
+appeals page says whether you can ask); then the scripts could come back.
+
 ## Listing copy (for reference)
 
 **Name:** InsightPins

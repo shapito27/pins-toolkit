@@ -22,8 +22,8 @@ the submission portal asks.
 - Bump `version` in **both** manifests. `tests/test_plugin.py` (`OpenAIManifestTest`) fails when
   the name, version, description, author, links or keywords differ.
 - Write skills for any agent. Where a skill needs something only one app has, name both:
-  `create-pin` tells the user where to connect the server in either app, and `pinterest-bulk-csv`
-  says what to use when `${CLAUDE_SKILL_DIR}` is empty (Codex leaves it empty).
+  `create-pin` tells the user where to connect the server in either app. (`pinterest-bulk-csv` used
+  to say what to use when `${CLAUDE_SKILL_DIR}` is empty; since 1.0.12 it runs no shipped scripts.)
 - A merge to `main` still goes to Claude directory review through the webhook, even when only the
   OpenAI files changed.
 
