@@ -217,7 +217,7 @@ On 2026-11-18 the directory policy blocked it:
 | - | - | - |
 | **Plugin not fully checked** (`LOCAL_CODE_NOT_CHECKED`), blocking | The scan didn't confirm it read every file. The only local code is the two Python scripts in `pinterest-bulk-csv` (standard library, no network, no environment reads). The portal's own advice: a new check is often all it needs | 1.0.10 is a new commit, so pushing it to `main` triggers a new check. If it isn't picked up, select **Submit latest version**. If the next check says the same, wait and try again later, as the portal says; if it keeps failing, ask Anthropic support with the note from step 4 above |
 | **Unrecognized field in `plugin.json`** (`UNKNOWN_KEY`), 4 findings | `documentationUrl`, `privacyPolicyUrl`, `supportUrl` and `termsOfServiceUrl` are listing fields that only the directory reads; Claude Code ignores them at load time. The portal says "No action needed" for each | Kept: removing them would empty the listing's links. Both legal pages on insightpins.com cover the Pin Generator and the connector |
-| Images and fonts passed without a code check (`ASSETS_PASSED_UNREAD`), note | The icon and three README images were accepted as images | Nothing to do |
+| Images and fonts passed without a code check (`ASSETS_PASSED_UNREAD`), note | The icon and the three images in `assets/` were accepted as images | Nothing to do |
 
 1.0.10 also brings the skills up to the server of 2026-11-30: free fixes (`fix_of`), `image_shift` and
 `shift_from`, several photos per upload (`count`), `self_upload`, the `LINK_USED` and `DUPLICATE`

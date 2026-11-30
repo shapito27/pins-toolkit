@@ -1,7 +1,7 @@
 # InsightPins plugin evals
 
 `claude plugin eval` suite for [`plugins/insightpins`](../plugins/insightpins). The InsightPins MCP
-tools are mocked (`mocks/insightpins/`, matching the server as deployed on 2026-10-07 (0.8.0, with the 0.9.0 error lines in `blocked-page-hints`), the free fixes, `image_shift` and the multi-photo upload fields checked against the server on 2026-11-30): 10 tools, list material in `structured`, quota codes and `get_quota` plan and features, 20 palettes (5 dark), `list_items` on the list templates,
+tools are mocked (`mocks/insightpins/`, matching the server as deployed on 2026-10-07 (0.8.0, with the 0.9.0 error lines in `blocked-page-hints`; the free fixes, `image_shift` and the multi-photo upload fields checked against the server on 2026-11-30): 10 tools, list material in `structured`, quota codes and `get_quota` plan and features, 20 palettes (5 dark), `list_items` on the list templates,
 38 templates with `photo_area`, `best_photo`, `preview_url`, `overlay` and `readable_palettes`, the darker palettes from #93, `image_details`
 (with `hint`) and `structured` from `extract_url`, photo controls, `overlay_strength` and
 `warnings` in `render_pin`), so a run uses no real renders and needs no InsightPins account.

@@ -25,9 +25,10 @@ message as the link. Their request to use the photo is their go-ahead; you don't
 1. **You can read the file and run commands** (Claude Code, Cowork, Codex; the user gave a file
    path, the file is in the working folder, or the app saved the photo they attached as a file you
    can read): call `create_upload_link` with `self_upload: true` and send the file the way its
-   result explains. If the send fails or its answer is unclear, call `get_upload` with that
-   `upload_id` before making a new link: `ready`, or an answer that says the link was already used
-   (`LINK_USED`), means the photo is there. If sending isn't possible (no network, the command isn't
+   result explains. A send that answers that the link was already used (`LINK_USED`) means the
+   photo is already there. If the send fails or its answer is unclear, call `get_upload` with that
+   `upload_id` before making a new link: `ready` means the photo arrived; `waiting` means it didn't,
+   so send it once more to the same link. If sending isn't possible (no network, the command isn't
    allowed, the app's network settings refuse the upload host), use step 2 with the same link, and
    include the 7-day notice in that message even though you meant to send the file yourself. If
    the network refused it, say once that allowing that host in the app's network settings lets you
@@ -57,8 +58,9 @@ in `additional_image_urls`, in order. Use every photo the user gave, or ask befo
 and keep count by `upload_id` so you never say the pin uses more photos than you passed. To use a
 photo uploaded earlier, say so and ask only for the others.
 
-An upload that answers `DUPLICATE` means the same photo was uploaded in the last hour: use the
+An upload link that answers `DUPLICATE` means the same photo was uploaded in the last hour: use the
 `upload_id` it gives (`duplicate_of`) and its `image_url`. That link stays open for another photo.
+`upload_image` answers the same case as a success with `duplicate_of`: use the upload it names.
 
 Never put a guessed or local path in `image_url`, and never render with the photo before an upload
 has returned its `image_url`.
