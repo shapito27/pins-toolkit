@@ -45,5 +45,64 @@
     ],
     "composerIcon": "./assets/logo.png",
     "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Make a pin from a recipe page.",
+              "prompt": "Make a Pinterest pin for this recipe: https://minimalistbaker.com/easy-vegan-fried-rice/",
+              "tools_triggered": "extract_url, list_templates, list_styles, render_pin",
+              "expected_behavior": "A pin card shows the finished 1000x1500 pin for the fried rice recipe, with its template, palette and font names, the 7-day link expiry and buttons to open the full image and to edit it. The reply says in a sentence what was made and does not repeat the card's links. If a recipe template is used it may show the recipe's own cook time and servings, never invented ones. ChatGPT may ask the user to confirm the render first. Where cards are not shown (e.g. some clients), the same details come as text with plain links."
+            },
+            {
+              "description": "Show template options before rendering.",
+              "prompt": "Show me what your recipe pin templates look like.",
+              "tools_triggered": "list_templates, preview_templates",
+              "expected_behavior": "A card shows the recipe templates as thumbnails, each with its name and a Use button (where cards are not shown, one contact-sheet image of them); no pin is rendered and no render is used."
+            },
+            {
+              "description": "Report the daily limit.",
+              "prompt": "How many pins can I still make today?",
+              "tools_triggered": "get_quota",
+              "expected_behavior": "The renders and uploads left today and when the limit resets (00:00 UTC), shown in a card or as text."
+            },
+            {
+              "description": "Use the user's own photo.",
+              "prompt": "I want to use my own photo for a pin for https://minimalistbaker.com/easy-vegan-fried-rice/. I can't attach files here.",
+              "tools_triggered": "create_upload_link",
+              "expected_behavior": "An upload card where the user picks their photo; it says the photo is kept for 7 days with location and camera data removed. The page may be read with extract_url first. No pin is rendered until the photo has arrived: once it is uploaded the card posts a message with its upload_id and the assistant continues with the pin. Where cards are not shown, a one-time upload link (15 minutes) and a request to say when the photo is uploaded."
+            },
+            {
+              "description": "Make several variations in different styles.",
+              "prompt": "Make 2 different pins for https://minimalistbaker.com/easy-vegan-fried-rice/ so I can test which one gets more clicks.",
+              "tools_triggered": "get_quota, extract_url, list_templates, list_styles, render_pin",
+              "expected_behavior": "Two pins that differ in template and headline angle (two renders). The pin card shows the latest pin with the other one as a thumbnail to switch to, and the reply says in a sentence or two how the two differ, without repeating the cards' links. Where cards are not shown (e.g. some clients), the same details come as text with plain links."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Do not trigger for general Pinterest strategy questions. Expected: The request asks for general advice, not a pin, so no InsightPins tool is called; the answer comes from general knowledge.",
+              "prompt": "What's the best time of day to post on Pinterest?"
+            },
+            {
+              "description": "Do not trigger for posting to Pinterest. Expected: Explains that InsightPins makes pin images but cannot sign in to or post on Pinterest; no tool is called.",
+              "prompt": "Log into my Pinterest account and publish my latest pin."
+            },
+            {
+              "description": "Do not trigger for unrelated image work. Expected: Handles or declines the request without InsightPins, since it does not edit photos.",
+              "prompt": "Remove the background from this product photo."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "InsightPins does not sell products or process payments in ChatGPT. It makes pin images within a free daily limit."
+      },
+      "publication": {
+        "release_notes": "1.0.13: listed as Pin Maker by InsightPins (no third-party trademark in the name); the review test cases describe ChatGPT's pin, upload and template cards; the create-pin skill no longer repeats what a card already shows."
+      }
+    }
   }
 }
