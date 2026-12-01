@@ -256,7 +256,10 @@ then continue once it's connected. You can still draft the copy without it.
    guessed `image_focus`. See "Free fixes" in `render-warnings.md`. Check the new preview before you
    say a fix worked.
 
-10. **Report** (keep it short):
+10. **Report** (keep it short). Where the app shows the pin in a card (ChatGPT does), the card
+    already shows the image, its links, the template, palette and font and the expiry: don't repeat
+    them; say in a sentence what you made, then give the photo note and the ready-to-paste copy
+    below. Everywhere else:
     - the image link from the latest render and its `edit_url` (opens the pin on insightpins.com
       for editing without using a render);
     - template, palette and font used;

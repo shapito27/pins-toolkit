@@ -2,9 +2,9 @@
   "$schema": "https://developers.openai.com/apps-sdk/schemas/chatgpt-app-submission.v1.json",
   "schema_version": 1,
   "app_info": {
-    "display_name": "InsightPins",
-    "subtitle": "Pinterest pins from any link",
-    "description": "InsightPins turns a blog post, product page or recipe URL into a finished 1000x1500 Pinterest pin. It reads the page, suggests a template, colour palette and font, renders the pin from professional templates, and returns the image with an edit link. Users can also use their own photo, preview templates before choosing, and check how many free renders they have left today.",
+    "display_name": "Pin Maker by InsightPins",
+    "subtitle": "Pin images from any link",
+    "description": "InsightPins turns a blog post, product page or recipe URL into a finished 1000x1500 pin image for Pinterest. It reads the page, suggests a template, colour palette and font, renders the pin from professional templates, and returns the image with an edit link. Users can also use their own photo, preview templates before choosing, and check how many free renders they have left today. InsightPins is an independent tool, not affiliated with or endorsed by Pinterest.",
     "category": "DESIGN"
   },
   "tools": {
@@ -123,7 +123,7 @@
       "user_prompt": "Make a Pinterest pin for this recipe: https://minimalistbaker.com/easy-vegan-fried-rice/",
       "file_attachment_urls": null,
       "tools_triggered": "extract_url, list_templates, list_styles, render_pin",
-      "expected_output": "A 1000x1500 pin image of the fried rice recipe with a short headline (a recipe template can also show the cook time and servings), plus an edit link, the template, palette and font used, a note that the link expires in 7 days, and a ready-to-paste Pinterest title, description and alt text.",
+      "expected_output": "A pin card shows the finished 1000x1500 pin for the fried rice recipe, with its template, palette and font names, the 7-day link expiry and buttons to open the full image and to edit it. The reply says in a sentence what was made and does not repeat the card's links. If a recipe template is used it may show the recipe's own cook time and servings, never invented ones. ChatGPT may ask the user to confirm the render first. Where cards are not shown (e.g. some clients), the same details come as text with plain links.",
       "expected_output_url": null
     },
     {
@@ -131,7 +131,7 @@
       "user_prompt": "Show me what your recipe pin templates look like.",
       "file_attachment_urls": null,
       "tools_triggered": "list_templates, preview_templates",
-      "expected_output": "A preview image of the recipe templates with a short description of each; no pin is rendered and no render is used.",
+      "expected_output": "A card shows the recipe templates as thumbnails, each with its name and a Use button (where cards are not shown, one contact-sheet image of them); no pin is rendered and no render is used.",
       "expected_output_url": null
     },
     {
@@ -139,15 +139,15 @@
       "user_prompt": "How many pins can I still make today?",
       "file_attachment_urls": null,
       "tools_triggered": "get_quota",
-      "expected_output": "The number of renders and uploads left today and when the limit resets.",
+      "expected_output": "The renders and uploads left today and when the limit resets (00:00 UTC), shown in a card or as text.",
       "expected_output_url": null
     },
     {
       "description": "Use the user's own photo.",
       "user_prompt": "I want to use my own photo for a pin for https://minimalistbaker.com/easy-vegan-fried-rice/. I can't attach files here.",
       "file_attachment_urls": null,
-      "tools_triggered": "extract_url, create_upload_link",
-      "expected_output": "A one-time upload page link with a one-line notice that the photo is kept for 7 days without location data, and a request to say when the upload is done; no render until then.",
+      "tools_triggered": "create_upload_link",
+      "expected_output": "An upload card where the user picks their photo; it says the photo is kept for 7 days with location and camera data removed. The page may be read with extract_url first. No pin is rendered until the photo has arrived: once it is uploaded the card posts a message with its upload_id and the assistant continues with the pin. Where cards are not shown, a one-time upload link (15 minutes) and a request to say when the photo is uploaded.",
       "expected_output_url": null
     },
     {
@@ -155,7 +155,7 @@
       "user_prompt": "Make 2 different pins for https://minimalistbaker.com/easy-vegan-fried-rice/ so I can test which one gets more clicks.",
       "file_attachment_urls": null,
       "tools_triggered": "get_quota, extract_url, list_templates, list_styles, render_pin",
-      "expected_output": "Two pins that differ in template and headline angle, each with its image and edit link, and one set of Pinterest title, description and alt text.",
+      "expected_output": "Two pins that differ in template and headline angle (two renders). The pin card shows the latest pin with the other one as a thumbnail to switch to, and the reply says in a sentence or two how the two differ, without repeating the cards' links. Where cards are not shown (e.g. some clients), the same details come as text with plain links.",
       "expected_output_url": null
     }
   ],
