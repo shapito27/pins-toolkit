@@ -102,10 +102,12 @@ then continue once it's connected. You can still draft the copy without it.
    has it, or one where `template-colors.md` lists it under "Also without a button" and send
    `show_cta: false` (tell the user in one line why the button is off).
    **When the pin is for the user's own site or product**, the site name is their brand, so it has
-   to be read: pick the palette from the ones the template's notes in `template-colors.md` name as
-   "site name fully readable" (the server doesn't judge the site name, so no warning will tell
-   you), and raise `site_name_size` (step 8). If the notes say the site name is faint on every
-   palette, pick another template; where they say nothing about the site name, check it in the
+   to be read: pick the palette from the template's `site_name_palettes` (the palettes on which
+   the site name reaches 4.5:1 as well), and raise `site_name_size` (step 8). An empty
+   `site_name_palettes` means the site name is faint on every palette: pick another template. When
+   the entry has no `site_name_palettes` (an older server, or the template draws its site name on
+   the photo or not at all), use the palettes the template's notes in `template-colors.md` name as
+   "site name fully readable"; where they say nothing about the site name, check it in the
    preview. If a brand palette the user named isn't on that list, keep
    theirs and say in one line that the domain will be faint.
 
@@ -181,8 +183,9 @@ then continue once it's connected. You can still draft the copy without it.
    `preview_url`, a sample image of it (sample text and photo, palette ocean-breeze): when the user
    wants to choose a template themselves, give them a few of these links.
    `list_templates` marks templates with no photo (`uses_photo: false`) and collage templates that
-   take extra photos (`uses_extra_images: true`, up to 3 in `additional_image_urls`). Use extra
-   photos only with those templates, and only photos that clearly belong together.
+   take extra photos (`uses_extra_images: true`, up to 3 in `additional_image_urls`; `photo_slots`
+   says how many boxes it has). Use extra photos only with those templates, and only photos that
+   clearly belong together.
    For an uploaded photo there are no `image_details`: the upload result gives its `width` and
    `height`, so judge its shape from those.
    When the user gives several photos, use all of them or ask before leaving one out, and never say
@@ -239,11 +242,13 @@ then continue once it's connected. You can still draft the copy without it.
    subtitle or button is hard to read on the chosen palette: re-render once with a palette its
    message names. If the user chose the palette, keep it and hide what fails instead (the button with
    `show_cta: false`, the subtitle with `show_description: false`), or switch to a template whose
-   `readable_palettes` has it, and say why in one line. The server doesn't judge the site name, small
-   labels or text on the photo, so check them in the preview: a faint site name is acceptable on a
-   pin for someone else's page, but on the user's own site or product it is a real defect (fix it
-   with `fix_of`: a palette `template-colors.md` names for the site name and a larger
-   `site_name_size`; both are free changes), and text
+   `readable_palettes` has it, and say why in one line. `SITE_NAME_FAINT` means the site name is
+   faint on the chosen palette: acceptable on a pin for someone else's page, but on the user's own
+   site or product a real defect. Fix it with `fix_of` and a palette its message names (free); a
+   larger `site_name_size` helps the name read but doesn't clear the warning. Older servers don't
+   judge the site name, so there check it in the preview and fix it the same way with a palette
+   `template-colors.md` names for the site name. Small labels and text on the photo are never
+   judged: check them in the preview too, and text
    on the photo needs a calmer, darker part of the photo (`image_focus`). Some
    warnings describe the pin rather than a defect: `IMAGE_CROPPED` says how much of the photo shows;
    setting `image_focus` doesn't change that, it only chooses which part. Re-render for it only when

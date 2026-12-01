@@ -16,6 +16,7 @@ type: fixed
   "overlay": "decor",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["midnight", "berry-blush", "dusty-rose", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/bold-title.jpg"
  },
  {
@@ -31,6 +32,7 @@ type: fixed
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["midnight", "berry-blush", "dusty-rose", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/image-focus.jpg"
  },
  {
@@ -46,6 +48,7 @@ type: fixed
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["midnight", "berry-blush", "dusty-rose", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/minimal-clean.jpg"
  },
  {
@@ -61,6 +64,7 @@ type: fixed
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": [],
   "preview_url": "https://app.insightpins.com/template-previews/dashed-accent.jpg"
  },
  {
@@ -95,6 +99,7 @@ type: fixed
    }
   ],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/blog-card.jpg"
  },
  {
@@ -110,6 +115,7 @@ type: fixed
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["ocean-breeze", "midnight", "lavender", "terracotta", "berry-blush", "rose-gold", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/product-spotlight.jpg"
  },
  {
@@ -132,6 +138,7 @@ type: fixed
    }
   ],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/price-tag.jpg"
  },
  {
@@ -147,6 +154,7 @@ type: fixed
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/side-rail.jpg"
  },
  {
@@ -168,6 +176,7 @@ type: fixed
   },
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["midnight", "berry-blush", "dusty-rose", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/numbered-steps.jpg"
  },
  {
@@ -189,6 +198,7 @@ type: fixed
   },
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["midnight", "berry-blush", "dusty-rose", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/checklist.jpg"
  },
  {
@@ -211,6 +221,7 @@ type: fixed
    }
   ],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": [],
   "preview_url": "https://app.insightpins.com/template-previews/number-badge.jpg"
  },
  {
@@ -226,6 +237,7 @@ type: fixed
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": [],
   "preview_url": "https://app.insightpins.com/template-previews/centered-quote.jpg"
  },
  {
@@ -241,6 +253,7 @@ type: fixed
   "overlay": "decor",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["ocean-breeze", "midnight", "lavender", "terracotta", "berry-blush", "rose-gold", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/quote-with-image.jpg"
  },
  {
@@ -263,6 +276,7 @@ type: fixed
    }
   ],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["ocean-breeze", "midnight", "lavender", "cool-mint", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/vine-corners.jpg"
  },
  {
@@ -285,6 +299,7 @@ type: fixed
    }
   ],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["ocean-breeze", "midnight", "lavender", "cool-mint", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/tulip-frame.jpg"
  },
  {
@@ -313,6 +328,7 @@ type: fixed
    }
   ],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/recipe-card.jpg"
  },
  {
@@ -323,11 +339,13 @@ type: fixed
   "supports_subtitle": false,
   "uses_photo": true,
   "uses_extra_images": true,
+  "photo_slots": 4,
   "photo_area": "multi",
   "best_photo": "any",
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["midnight", "berry-blush", "dusty-rose", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/photo-stack.jpg"
  },
  {
@@ -343,6 +361,7 @@ type: fixed
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": [],
   "preview_url": "https://app.insightpins.com/template-previews/framed-bold.jpg"
  },
  {
@@ -358,6 +377,7 @@ type: fixed
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["minimalist", "charcoal", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/diagonal-cut.jpg"
  },
  {
@@ -373,6 +393,7 @@ type: fixed
   "overlay": "decor",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/corner-badge.jpg"
  },
  {
@@ -388,6 +409,7 @@ type: fixed
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["minimalist", "charcoal", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/split-horizontal.jpg"
  },
  {
@@ -403,6 +425,7 @@ type: fixed
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/modern-minimal.jpg"
  },
  {
@@ -418,6 +441,7 @@ type: fixed
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": [],
   "preview_url": "https://app.insightpins.com/template-previews/gradient-wave.jpg"
  },
  {
@@ -455,6 +479,7 @@ type: fixed
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["midnight", "berry-blush", "dusty-rose", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/text-focus.jpg"
  },
  {
@@ -470,6 +495,7 @@ type: fixed
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "electric", "sunset-glow", "terracotta", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/collage-style.jpg"
  },
  {
@@ -485,6 +511,7 @@ type: fixed
   "overlay": "decor",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/story-card.jpg"
  },
  {
@@ -500,6 +527,7 @@ type: fixed
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["midnight", "berry-blush", "dusty-rose", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/starburst-badge.jpg"
  },
  {
@@ -515,6 +543,7 @@ type: fixed
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": [],
   "preview_url": "https://app.insightpins.com/template-previews/arch-window.jpg"
  },
  {
@@ -537,6 +566,7 @@ type: fixed
    }
   ],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": [],
   "preview_url": "https://app.insightpins.com/template-previews/side-panels.jpg"
  },
  {
@@ -565,6 +595,7 @@ type: fixed
    }
   ],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/travel-overlay.jpg"
  },
  {
@@ -575,6 +606,7 @@ type: fixed
   "supports_subtitle": true,
   "uses_photo": true,
   "uses_extra_images": true,
+  "photo_slots": 3,
   "photo_area": "multi",
   "best_photo": "any",
   "overlay": "none",
@@ -587,6 +619,7 @@ type: fixed
    }
   ],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/lifestyle-collage.jpg"
  },
  {
@@ -637,6 +670,7 @@ type: fixed
    }
   ],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["midnight", "berry-blush", "dusty-rose", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/grid-lines.jpg"
  },
  {
@@ -647,11 +681,13 @@ type: fixed
   "supports_subtitle": false,
   "uses_photo": true,
   "uses_extra_images": true,
+  "photo_slots": 3,
   "photo_area": "multi",
   "best_photo": "any",
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/overlap-collage.jpg"
  },
  {
@@ -662,6 +698,7 @@ type: fixed
   "supports_subtitle": false,
   "uses_photo": true,
   "uses_extra_images": true,
+  "photo_slots": 4,
   "photo_area": "multi",
   "best_photo": "any",
   "overlay": "text",
@@ -681,6 +718,7 @@ type: fixed
    }
   ],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/photo-quad.jpg"
  },
  {
@@ -696,6 +734,7 @@ type: fixed
   "overlay": "none",
   "custom_fields": [],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/vertical-title.jpg"
  },
  {
@@ -706,6 +745,7 @@ type: fixed
   "supports_subtitle": true,
   "uses_photo": true,
   "uses_extra_images": true,
+  "photo_slots": 3,
   "photo_area": "multi",
   "best_photo": "any",
   "overlay": "none",
@@ -724,6 +764,7 @@ type: fixed
    }
   ],
   "readable_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
+  "site_name_palettes": ["ocean-breeze", "midnight", "lavender", "forest-calm", "cool-mint", "sage", "electric", "sunset-glow", "terracotta", "coral-reef", "berry-blush", "rose-gold", "dusty-rose", "warm-earth", "minimalist", "charcoal", "deep-navy", "forest-night", "plum-night", "black-gold"],
   "preview_url": "https://app.insightpins.com/template-previews/fitness-grid.jpg"
  }
 ]

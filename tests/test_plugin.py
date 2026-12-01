@@ -1033,6 +1033,43 @@ class McpFeaturesTest(unittest.TestCase):
         for code in codes:
             self.assertIn(f"| `{code}` |", guide, code)
 
+    def test_photo_slots_and_card_messages(self):
+        """Server 0.27-0.29: photo_slots, PHOTOS_REPEATED, DUPLICATE and the upload card's named photos."""
+        _, body = strip_frontmatter(read(os.path.join(EVALS, "mocks", "insightpins", "list_templates.md")))
+        slots = {t["id"]: t.get("photo_slots") for t in json.loads(body)}
+        self.assertEqual({k: v for k, v in slots.items() if v},
+                         {"photo-stack": 4, "photo-quad": 4, "lifestyle-collage": 3,
+                          "overlap-collage": 3, "fitness-grid": 3})
+        for t in json.loads(body):
+            self.assertEqual("photo_slots" in t, t["uses_extra_images"], t["id"])
+        photos = read(os.path.join(SKILLS, "create-pin", "references", "user-photos.md"))
+        self.assertIn("`photo_slots`", photos)
+        self.assertIn("the command it names for Windows", photos)
+        self.assertIn("which photos to pick", photos)
+        self.assertIn("`upload_attached_image` answer the same case", photos)
+        self.assertIn("`photo_slots`", read(os.path.join(SKILLS, "create-pin", "SKILL.md")))
+        self.assertIn("`photo_slots`", read(os.path.join(SKILLS, "create-pin", "references", "template-selection.md")))
+        warnings = read(os.path.join(SKILLS, "create-pin", "references", "render-warnings.md"))
+        self.assertIn("more photos than a collage has boxes", warnings)
+
+    def test_site_name_faint_and_palettes(self):
+        """Server 0.30.0: SITE_NAME_FAINT and site_name_palettes, with the notes kept for older servers."""
+        _, body = strip_frontmatter(read(os.path.join(EVALS, "mocks", "insightpins", "list_templates.md")))
+        templates = {t["id"]: t for t in json.loads(body)}
+        for t in templates.values():
+            if "site_name_palettes" in t:
+                self.assertLessEqual(set(t["site_name_palettes"]), set(t["readable_palettes"]), t["id"])
+        self.assertEqual(templates["split-horizontal"]["site_name_palettes"], ["minimalist", "charcoal", "black-gold"])
+        self.assertEqual(templates["dashed-accent"]["site_name_palettes"], [])
+        create = read(os.path.join(SKILLS, "create-pin", "SKILL.md"))
+        self.assertIn("`site_name_palettes`", create)
+        self.assertIn("`SITE_NAME_FAINT`", create)
+        self.assertIn("site name fully readable", create)  # the fallback for older servers
+        warnings = read(os.path.join(SKILLS, "create-pin", "references", "render-warnings.md"))
+        self.assertIn("doesn't clear the warning", warnings)
+        self.assertIn("`site_name_palettes`", read(os.path.join(SKILLS, "pin-design", "SKILL.md")))
+        self.assertIn("`SITE_NAME_FAINT`", read(os.path.join(SKILLS, "optimize-pin", "SKILL.md")))
+
     def test_skills_use_readable_palettes_and_hints(self):
         create = read(os.path.join(SKILLS, "create-pin", "SKILL.md"))
         self.assertIn("`readable_palettes`", create)
