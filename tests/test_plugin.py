@@ -374,7 +374,6 @@ class OpenAIManifestTest(unittest.TestCase):
         self.assertEqual(self.openai["skills"], "./skills/")
         self.assertEqual(self.openai["mcpServers"], "./.mcp.json")
         paths = [self.openai["skills"], self.openai["mcpServers"], self.ui["logo"], self.ui["composerIcon"]]
-        paths += self.ui["screenshots"]
         for path in paths:
             self.assertTrue(path.startswith("./"), path)
             self.assertNotIn("..", path.split("/"), path)
@@ -391,6 +390,8 @@ class OpenAIManifestTest(unittest.TestCase):
         for prompt in self.ui["defaultPrompt"]:
             self.assertEqual(prompt, prompt.strip())
             self.assertLessEqual(len(prompt), 128)
+        # The portal refuses a manifest with screenshots ("Remove `interface.screenshots`", 2026-12-01).
+        self.assertNotIn("screenshots", self.ui)
         # A ZIP with app references can't be submitted.
         self.assertNotIn("apps", self.openai)
         self.assertFalse(os.path.exists(os.path.join(PLUGIN, ".app.json")))
@@ -411,6 +412,37 @@ class OpenAIManifestTest(unittest.TestCase):
         self.assertEqual(submission["subtitle"], self.ui["shortDescription"])
         self.assertIn("not affiliated with or endorsed by Pinterest", self.ui["longDescription"])
         self.assertIn("not affiliated with or endorsed by Pinterest", submission["description"])
+
+    def test_review_test_cases_in_the_manifest(self):
+        # The portal reads review test cases from the ZIP's manifest (extensions.com.openai.review)
+        # and shows them read-only. They are generated from docs/chatgpt-app-submission.json, so
+        # the two must say the same. Only documented fields: the portal refuses unknown ones.
+        openai = self.openai["extensions"]["com.openai"]
+        self.assertLessEqual(set(openai), {"review", "publication"})
+        review = openai["review"]
+        self.assertLessEqual(set(review), {"test_cases", "commerce", "commerce_description"})
+        self.assertNotIn("test_credentials", review)
+        self.assertNotIn("reviewer_instructions", review)
+        self.assertIs(review["commerce"], False)
+        self.assertLessEqual(set(openai["publication"]), {"release_notes"})
+        cases = review["test_cases"]
+        self.assertEqual(len(cases["positive"]), 5)
+        self.assertEqual(len(cases["negative"]), 3)
+        submission = json.loads(read(os.path.join(ROOT, "docs", "chatgpt-app-submission.json")))
+        for case, source in zip(cases["positive"], submission["test_cases"]):
+            self.assertEqual(case, {
+                "description": source["description"],
+                "prompt": source["user_prompt"],
+                "tools_triggered": source["tools_triggered"],
+                "expected_behavior": source["expected_output"],
+            })
+            self.assertLessEqual(len(case["description"]), 4000)
+        for case, source in zip(cases["negative"], submission["negative_test_cases"]):
+            # A negative case has only a description and a prompt: the expected outcome goes in the description.
+            self.assertEqual(case, {
+                "description": f'{source["description"]} Expected: {source["expected_output"]}',
+                "prompt": source["user_prompt"],
+            })
 
     def test_marketplace(self):
         market = json.loads(read(os.path.join(ROOT, ".agents", "plugins", "marketplace.json")))

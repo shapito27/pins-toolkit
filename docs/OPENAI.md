@@ -77,13 +77,25 @@ skills-only version first: OpenAI can't add an MCP server to a plugin submitted 
    scan and fix its findings (Rescan after a deploy). One MCP server per plugin; changing its URL
    later needs OpenAI support.
 3. **Review details**: the five test cases and three negative ones, the reviewer account, the
-   video URL and the release notes. [`chatgpt-app-submission.json`](chatgpt-app-submission.json)
+   video URL and the release notes. The portal reads the test cases from the ZIP (2026-12-01:
+   "Review test cases are managed by your plugin ZIP"): they live in `.codex-plugin/plugin.json` under
+   `extensions.com.openai.review.test_cases` (`positive`: `description`, `prompt`,
+   `tools_triggered`, `expected_behavior`; `negative`: `description` and `prompt` only, so the
+   expected outcome is written into the description), with `commerce: false` and
+   `publication.release_notes`. They are generated from
+   [`chatgpt-app-submission.json`](chatgpt-app-submission.json) and `test_review_test_cases_in_the_manifest`
+   keeps the two equal; change both. `demo_recording_url` and `countries` are left out on purpose: an
+   omitted field keeps the value saved in the portal. Reviewer credentials are never in the ZIP (the
+   portal refuses `test_credentials`); they go in the Review information form. The submission file
+   (`chatgpt-app-submission.json`)
    has the test cases, app info and a one-sentence reason for each tool's hints. Import it if the
    form offers it, or copy from it. Run every test prompt in ChatGPT yourself first.
 4. **Submit for review**, complete the attestations. Feedback comes by email; after approval,
    select **Publish plugin**.
 
-Listing limits (tested in `OpenAIManifestTest`): display name and short description 30 characters
+The portal refuses a manifest with `interface.screenshots` ("Invalid plugin package ... Remove
+`interface.screenshots` from the plugin manifest", 2026-12-01, the first 1.0.13 ZIP), so there is
+none; the README keeps its images. Listing limits (tested in `OpenAIManifestTest`): display name and short description 30 characters
 each, long description 4000, up to 3 starter prompts of 128 characters. The website, support,
 privacy and terms URLs must be HTTPS.
 
