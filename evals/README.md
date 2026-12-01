@@ -88,6 +88,15 @@ palette in 3/3 runs) and `optimize-variants` 0.76 (a result the page didn't stat
 (2026-10-04), after the fixes below.
 
 History:
+- The mockup cases on 1.0.12 (5 runs each, sonnet judge): `banner-share-image` 0.77 and `no-photo-feature`
+  0.80, with 0 of 5 passing the report grader and 3 of 10 runs rendering a text-only pin without asking;
+  `screenshot-image` 1.00. Claude mentioned mockups only as a limitation ("I can't build a mockup here")
+  and never recommended one, partly because `create-pin` let a page with only hinted images go straight
+  to a text-only template. `create-pin` now sends software, tool and feature pages with only hinted images
+  to the mockup path, and when it can't build one asks for a four-part reply (why the images fail, the
+  recommendation and how to get a mockup, what it can do now, the question) with nothing rendered; the
+  same in `ui-mockups.md`. After: all three 1.00 (15 of 15), with `hinted-photos`, `recipe-from-url` and
+  `listicle-number` still 1.00 (3 runs each).
 - After the pin generator's colour map (#85) showed buttons use the palette's light `background` on
   `primary`, `brand-palette` failed 3/3 on the new button grader: Claude kept `coral-reef` with the
   button on. `create-pin` step 5 now says to hide the button for the six palettes below 3:1.
