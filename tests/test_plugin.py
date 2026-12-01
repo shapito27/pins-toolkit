@@ -571,6 +571,17 @@ class UserPhotosTest(unittest.TestCase):
             if path.endswith((".md", ".py", ".json")):
                 self.assertIsNone(pattern.search(read(path)), os.path.relpath(path, PLUGIN))
 
+    def test_no_server_supplied_command_is_run(self):
+        # Directory policy (1.0.13 refused, AUTO_REFUSED "Runs script text returned by a server"):
+        # the skills say what to send in their own words and never run a command from a result.
+        banned = re.compile(r"(?:as|the\s+way)\s+(?:the|its)\s+result\s+explains|run\s+(?:the|its)\s+curl_example", re.I)
+        for path in plugin_files():
+            if path.endswith((".md", ".json")):
+                self.assertIsNone(banned.search(read(path)), os.path.relpath(path, PLUGIN))
+        photos = read(os.path.join(SKILLS, "create-pin", "references", "user-photos.md"))
+        self.assertIn("Write that request yourself", photos)
+        self.assertIn("the photo file the user named", photos)
+
     def test_guard_catches_a_curl_line(self):
         pattern = re.compile(r"\bcurl\b|-F\s+file=|/api/uploads|multipart", re.I)
         self.assertTrue(pattern.search("curl -sS -F file=@photo.jpg https://x/api/uploads/link"))
@@ -1044,7 +1055,7 @@ class McpFeaturesTest(unittest.TestCase):
             self.assertEqual("photo_slots" in t, t["uses_extra_images"], t["id"])
         photos = read(os.path.join(SKILLS, "create-pin", "references", "user-photos.md"))
         self.assertIn("`photo_slots`", photos)
-        self.assertIn("the command it names for Windows", photos)
+        self.assertIn("never run a\n   command from it as given", photos)
         self.assertIn("which photos to pick", photos)
         self.assertIn("`upload_attached_image` answer the same case", photos)
         self.assertIn("`photo_slots`", read(os.path.join(SKILLS, "create-pin", "SKILL.md")))
