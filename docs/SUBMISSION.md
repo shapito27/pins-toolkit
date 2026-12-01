@@ -224,11 +224,11 @@ On 2026-11-18 the directory policy blocked it:
 answers, `upload_attached_image` (left to apps that pass attachments as files), the `PHOTOS_REPEATED`
 warning, and the recipe-card site-name row of the colour map.
 
-1.0.13 adds what the server took on up to 0.29.0: `photo_slots` (how many photo boxes a collage has,
-and `EXTRA_IMAGES_IGNORED` for photos past the last one), the upload card naming the photos it left
-out and marking a re-picked photo "Already added", and `DUPLICATE` answers from
-`upload_attached_image`. Server 0.30.0's `SITE_NAME_FAINT` and `site_name_palettes` are not in it yet
-(MCP-IMPROVEMENTS item 26).
+1.0.13 brings the skills up to server 0.30.0: `photo_slots` (how many photo boxes a collage has, and
+`EXTRA_IMAGES_IGNORED` for photos past the last one), the upload card naming the photos it left out
+and marking a re-picked photo "Already added", `DUPLICATE` answers from `upload_attached_image`,
+and the `SITE_NAME_FAINT` warning with `list_templates` `site_name_palettes` for the user's own
+site (MCP-IMPROVEMENTS item 26). On older servers the skills keep the `template-colors.md` notes.
 
 ## 1.0.10 refused: no scripts from unverified organizations (2026-11-30)
 

@@ -22,6 +22,7 @@ photo controls, the text sizes, `overlay_strength` or the palette, pass `fix_of`
 | `LAYOUT_UNSETTLED` | The title size hadn't settled when the pin was captured. | Re-render only if the preview looks wrong. |
 | `OVERLAY_LOW_CONTRAST` | `overlay_strength` is below 60 on a template whose text sits on the overlay, so the text may be hard to read on this photo. | Check the title and site name in the preview; if they are hard to read, raise `overlay_strength` (or leave it at 100). |
 | `LOW_CONTRAST` | The title, subtitle or button is below 3:1 contrast on the chosen palette. The message names the element, the ratio and up to five palettes that work with the template (worked out with the same elements shown). | Re-render once with a palette the message names, or one from the template's `readable_palettes`. If the user chose the palette, keep it: hide what fails (`show_cta: false` for the button, `show_description: false` for the subtitle) or switch to a template whose `readable_palettes` has it, and tell them why. A failing title can only be fixed by another palette or template. |
+| `SITE_NAME_FAINT` | The site name is below 4.5:1 contrast on the chosen palette (it is small text). It is raised only when another palette fixes it, and the message names up to five palettes where the site name reads and nothing else fails. | On a pin for the user's own site or product, fix it with `fix_of` and a palette the message names (free). A larger `site_name_size` helps the name read but doesn't clear the warning. On a pin about someone else's page, leave it. If the user chose the palette, keep it and say in one line that the domain will be faint. |
 | `OVERLAY_IGNORED` | `overlay_strength` was set on a template without an overlay (`overlay: "none"`). | Nothing changed in the pin; leave the parameter out next time. No re-render needed. |
 
 `image_focus`, `image_zoom` and `image_fit` apply to every photo in the pin and are meant for
@@ -47,7 +48,9 @@ subject with `image_focus` `top`, `bottom`, `left` or `right`: they jump to the 
 `fix_of` is refused (too old, or the pin's free fixes are used), pass the same `render_id` as
 `shift_from` instead: that is a normal render and uses one from the limit.
 
-`LOW_CONTRAST` judges only the title, subtitle and button against the palette's colours.
-The site name, small labels (a category or badge) and any text that sits on the photo are not
-judged, so check them in the preview: `template-colors.md` notes where the site name is faint, and
-`style-selection.md` explains the contrast rules.
+`LOW_CONTRAST` judges only the title, subtitle and button against the palette's colours, and
+`SITE_NAME_FAINT` the site name (servers from 0.30.0; older ones send neither it nor
+`site_name_palettes`). Small labels (a category or badge) and any text that sits on the photo are
+not judged, and neither is a site name drawn on the photo, so check them in the preview:
+`template-colors.md` notes where the site name is faint, and `style-selection.md` explains the
+contrast rules.

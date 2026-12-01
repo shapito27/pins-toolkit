@@ -70,9 +70,10 @@ the InsightPins connector. Each variant tests one change, so the user learns wha
    particular, check every piece of text, not only the headline: a bold color that makes the
    subtitle, site name or button text fade is a new defect, not an improvement. Fix it with one
    re-render (a palette from the template's `readable_palettes`, or hide the subtitle) if renders
-   allow; a `LOW_CONTRAST` warning on B or C is such a defect. A palette, text size or photo crop
-   change goes through `fix_of` with the variant's `render_id` and is free, even with no renders
-   left (see "Free fixes" in `create-pin`'s `render-warnings.md`). Otherwise report the
+   allow; a `LOW_CONTRAST` warning on B or C is such a defect, and so is `SITE_NAME_FAINT` when the
+   pin is for the user's own site (choose from `site_name_palettes` there). A palette, text size or
+   photo crop change goes through `fix_of` with the variant's `render_id` and is free, even with no
+   renders left (see "Free fixes" in `create-pin`'s `render-warnings.md`). Otherwise report the
    variant with the problem named and the fix to apply on insightpins.com through its `edit_url`.
    If the tool returned no preview, say you couldn't check the variants and what to look at.
 

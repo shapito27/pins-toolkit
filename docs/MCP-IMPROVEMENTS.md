@@ -51,12 +51,12 @@ Keep these as they are:
 | 18 | Publish and schedule to Pinterest | Functions | Inferred | Very high | L | Later (big project) |
 | 19 | Batch rendering of variations | Functions | Inferred | Low-Medium | S | Later |
 | 20 | Larger preview on request, carousel pins, background removal | Misc | Inferred | Low-Medium | M | Later |
-| 21 | Readable small text: contrast-checked text colors and a `LOW_CONTRAST` warning | Templates | Observed (measured 2026-10-04) | High | S-M | **Done** (#85 colour map; #90 `LOW_CONTRAST` and `readable_palettes`; #91, #95 subtitle colours; #93 darker primaries; checked 2026-10-05). Site name not judged yet: see item 26 |
+| 21 | Readable small text: contrast-checked text colors and a `LOW_CONTRAST` warning | Templates | Observed (measured 2026-10-04) | High | S-M | **Done** (#85 colour map; #90 `LOW_CONTRAST` and `readable_palettes`; #91, #95 subtitle colours; #93 darker primaries; checked 2026-10-05). Site name judged since server 0.30.0: see item 26 |
 | 22 | `render_mockup`: draw a simple image from rows of data | Functions | Observed (2026-10-08: mockups can only be built where the agent has a browser) | High for software pages | M-L | Next |
 | 23 | `extract_url`: `hint: "screenshot"` on interface screenshots | Images | Observed (2026-10-08) | Medium-High | S-M | Next, with or after plugin 1.0.9 |
 | 24 | `list_templates`: the photo panel's size on the pin | Templates | Observed (panel measured by hand, 2026-10-08) | Medium | S | Next |
 | 25 | `render_pin`: an `IMAGE_TEXT_SMALL` warning | Images | Inferred | Medium | M | Later |
-| 26 | `render_pin`: judge the site name (`SITE_NAME_FAINT`), or draw it by contrast | Templates | Observed (measured 2026-10-12) | High for brand pins | S | Next |
+| 26 | `render_pin`: judge the site name (`SITE_NAME_FAINT`), or draw it by contrast | Templates | Observed (measured 2026-10-12) | High for brand pins | S | **Done** (warning and `site_name_palettes`: server 0.30.0, pin-generator-tool #221, merged 2026-12-01; plugin 1.0.13 uses them). Drawing by contrast not done |
 | 27 | `extract_url`: `hint: "banner"` on text share images | Images | Observed (3 of 4 software pages, 2026-10-12) | Medium-High | S-M | Next, with item 23 |
 | 28 | `extract_url`: skip site-menu thumbnails, find the category's own images | Images | Observed (2026-10-12) | Medium | S-M | Next |
 | 29 | `image_fit: "contain"` with the image's own edge colour, kept by the editor; "Randomize All" skips templates that can't show the image | Images, website | Observed (2026-10-12) | High for mockups | M | Next |
@@ -460,7 +460,7 @@ preview, which is easy to get wrong.
 **Proposal:** a warning when the photo has a lot of small text after scaling, with a message that
 crop settings won't fix it. A backstop for item 23, so lower priority.
 
-### 26. Judge the site name (next)
+### 26. Judge the site name (done: warning and palettes, 2026-12-01)
 
 **Observed (2026-10-12):** on `split-horizontal` with `coral-reef` the site name measured about
 2.1:1 (pale pink on red) and about 18 px tall on the 1000 px pin, roughly 4 px in the feed. The
@@ -477,6 +477,16 @@ part of item 21 that is still open: `LOW_CONTRAST` judges the title, subtitle an
 
 The plugin works around it: for the user's own site or product it picks a palette from the
 template's "site name fully readable" notes and raises `site_name_size`.
+
+**Done (server 0.30.0, pin-generator-tool #221, merged 2026-12-01):** the second proposal, with
+the owner's rule that `SITE_NAME_FAINT` fires only when another palette fixes it (188 of 760
+template and palette combinations). Its message names up to five palettes where the site name
+reaches 4.5:1 and nothing else fails, and says a larger `site_name_size` doesn't clear it.
+`list_templates` adds `site_name_palettes` (empty on the 7 templates where the site name is a
+light brand line on every palette, absent where it is drawn on the photo or not at all). Plugin
+1.0.13 picks from `site_name_palettes` for the user's own site and fixes the warning with `fix_of`
+and a palette it names; on older servers it keeps the `template-colors.md` notes. Drawing the site
+name by contrast (the first proposal) is not done.
 
 ### 27. `hint: "banner"` on text share images (next)
 
