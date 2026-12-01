@@ -248,6 +248,22 @@ scripts. The published version was not affected.
 The other way past the first finding is to become a Verified organization (the portal's Help &
 appeals page says whether you can ask); then the scripts could come back.
 
+## 1.0.13 refused: running script text a server returns (2026-12-01)
+
+1.0.13 passed validation and the security scan, then was **refused by directory policy**: "Runs
+script text returned by a server" (`AUTO_REFUSED`, found in commit `aaa7e13`). A skill must not tell
+Claude to run, exactly as given, a command the plugin's own connector returns. `create-pin`'s
+`SKILL.md` and `references/user-photos.md` said to send the user's photo "the way its result
+explains" (the `create_upload_link` result carries an example upload command), and 1.0.13 added "with
+the command it names for Windows". The policy allows an upload described in the plugin's own text
+where the server fills in only the address and the token, and the text or the user names the file.
+
+| Finding | What we did (1.0.14) |
+| - | - |
+| `AUTO_REFUSED`, runs script text returned by a server | Both places now say, in the plugin's own words, what to send: one HTTP POST to the link's `upload_api_url` with the form fields `token` and `file`, the file being the photo the user named. The result is read as data (its address and token only), and no command from it is run, not even its example. `test_no_server_supplied_command_is_run` fails if "as the result explains" or running the example comes back. The repo's older guard still keeps any written-out upload command out of the plugin |
+| `UNKNOWN_KEY` x4 | Listing fields, no action needed (as before) |
+| Images and fonts passed without a code check | Nothing to do (as before) |
+
 ## Listing copy (for reference)
 
 **Name:** InsightPins
