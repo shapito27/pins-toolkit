@@ -1017,6 +1017,25 @@ class McpFeaturesTest(unittest.TestCase):
         for code in codes:
             self.assertIn(f"| `{code}` |", guide, code)
 
+    def test_photo_slots_and_card_messages(self):
+        """Server 0.27-0.29: photo_slots, PHOTOS_REPEATED, DUPLICATE and the upload card's named photos."""
+        _, body = strip_frontmatter(read(os.path.join(EVALS, "mocks", "insightpins", "list_templates.md")))
+        slots = {t["id"]: t.get("photo_slots") for t in json.loads(body)}
+        self.assertEqual({k: v for k, v in slots.items() if v},
+                         {"photo-stack": 4, "photo-quad": 4, "lifestyle-collage": 3,
+                          "overlap-collage": 3, "fitness-grid": 3})
+        for t in json.loads(body):
+            self.assertEqual("photo_slots" in t, t["uses_extra_images"], t["id"])
+        photos = read(os.path.join(SKILLS, "create-pin", "references", "user-photos.md"))
+        self.assertIn("`photo_slots`", photos)
+        self.assertIn("the command it names for Windows", photos)
+        self.assertIn("which photos to pick", photos)
+        self.assertIn("`upload_attached_image` answer the same case", photos)
+        self.assertIn("`photo_slots`", read(os.path.join(SKILLS, "create-pin", "SKILL.md")))
+        self.assertIn("`photo_slots`", read(os.path.join(SKILLS, "create-pin", "references", "template-selection.md")))
+        warnings = read(os.path.join(SKILLS, "create-pin", "references", "render-warnings.md"))
+        self.assertIn("more photos than a collage has boxes", warnings)
+
     def test_skills_use_readable_palettes_and_hints(self):
         create = read(os.path.join(SKILLS, "create-pin", "SKILL.md"))
         self.assertIn("`readable_palettes`", create)

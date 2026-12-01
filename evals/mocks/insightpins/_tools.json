@@ -19,7 +19,7 @@
   },
   {
    "name": "list_templates",
-   "description": "List the pin templates, optionally for one category. Each entry says whether it shows a subtitle (the description) and which extra fields it supports, such as a price or cook time, and whether a colour overlay covers its photo (overlay: none, decor, or text when text sits on it), which render_pin overlay_strength can fade. readable_palettes lists the palette ids on which the title, subtitle and button reach 3:1 contrast (text on the photo is not judged); choose the palette from it unless the user asks for another. photo_area says where the photo goes: full-bleed (fills the pin), panel (one framed area, from a small accent to most of the pin), multi (several photo boxes; uses_extra_images says whether they can show different photos) or none. best_photo is the photo shape that is cropped least: portrait (about 2:3), square, landscape (about 3:2), or any. list_items marks the two templates that draw a list (numbered-steps and checklist): pass the items to render_pin as list_items, up to max_items items of max_length characters (best recommended_items items of up to recommended_length characters). preview_url is a sample image of the template (sample text and photo, palette ocean-breeze, font modern-sans).",
+   "description": "List the pin templates, optionally for one category. Each entry says whether it shows a subtitle (the description) and which extra fields it supports, such as a price or cook time, and whether a colour overlay covers its photo (overlay: none, decor, or text when text sits on it), which render_pin overlay_strength can fade. readable_palettes lists the palette ids on which the title, subtitle and button reach 3:1 contrast (text on the photo is not judged); choose the palette from it unless the user asks for another. photo_area says where the photo goes: full-bleed (fills the pin), panel (one framed area, from a small accent to most of the pin), multi (several photo boxes; uses_extra_images says whether they can show different photos, and photo_slots how many boxes there are) or none. best_photo is the photo shape that is cropped least: portrait (about 2:3), square, landscape (about 3:2), or any. list_items marks the two templates that draw a list (numbered-steps and checklist): pass the items to render_pin as list_items, up to max_items items of max_length characters (best recommended_items items of up to recommended_length characters). preview_url is a sample image of the template (sample text and photo, palette ocean-breeze, font modern-sans).",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -162,7 +162,7 @@
        "maxLength": 2048
       },
       "maxItems": 3,
-      "description": "Extra images for collage and multi-image templates, up to 3 (Photo Stack and Photo Quad show four photos)"
+      "description": "Extra images for collage and multi-image templates, up to 3. The template has photo_slots boxes (list_templates): with fewer different photos some boxes repeat one, and photos past the last box are not shown."
      },
      "palette_id": {
       "type": "string",
@@ -435,19 +435,19 @@
   },
   {
    "name": "create_upload_link",
-   "description": "Use when the user wants to use their own photo and you cannot read it as a file or pass it to upload_attached_image: call it straight away. Returns a page where the user uploads it. Give the user upload_page_url, ask them to tell you when it is done, then call get_upload. If you can run shell commands and can read the file, instead POST it to upload_api_url as multipart with fields \"token\" and \"file\" (curl_example shows how), and pass self_upload: true. If a POST fails or its answer is unclear, call get_upload with that upload_id before anything else: a link that answers LINK_USED already holds the photo. A DUPLICATE answer means that photo was already uploaded: use the earlier upload_id it gives (duplicate_of). The link works once, for 15 minutes. JPEG, PNG or WebP, up to 4.5 MB. For several photos at once, pass count: you get that many links in links, one per photo.",
+   "description": "Use when the user wants to use their own photo and you cannot read it as a file or pass it to upload_attached_image (for example one pasted into the chat, or one they have not sent yet): call it straight away, without first asking them to attach the photo. Returns a page where the user uploads it. Give the user upload_page_url. Some apps also show an upload card with this result; there, say they can pick the photo in the card (or use the page). When the card uploads it, it says so in the chat with the upload_id; otherwise ask the user to tell you when it is done. Then call get_upload. If you can run shell commands and can read the file, instead POST it to upload_api_url as multipart with fields \"token\" and \"file\" (curl_example shows how; on Windows run curl.exe, since curl in PowerShell is another command), and pass self_upload: true so the card tells the user you are uploading them. If a POST fails or its answer is unclear, call get_upload with that upload_id before anything else: a link that answers LINK_USED already holds the photo, so never make new links for photos that may have arrived. A DUPLICATE answer means that photo was already uploaded: use the earlier upload_id it gives (duplicate_of); the link stays open for another photo. If the network refuses the POST, the user can allow the upload_api_url host in their app's network settings, or upload with the link. The link works once, for 15 minutes. Each link takes one photo: call this again for every new photo, also when the user wants to replace one, and never give the user a link that was already used or has expired (get_upload tells you). JPEG, PNG or WebP, up to 4.5 MB. For several photos at once (photo-stack and photo-quad show four, collages several), pass count: you get that many links in links, one per photo. In the card the user picks the photos and marks the main one; its message lists each upload_id with its pixel size, main first: the main photo is image_url, the others go in additional_image_urls, in that order. The links are interchangeable, so do not tell the user which link is for which photo. If you reuse a photo uploaded earlier, say so plainly and ask only for the others. If the message says a photo was not uploaded, offer a new link for it and tell the user which ones to pick (the message names them), so they do not pick the uploaded ones again. When the user says photos but not how many, ask how many before calling this: a single link draws a card that takes one photo.",
    "inputSchema": {
     "type": "object",
     "properties": {
      "count": {
+      "description": "How many photos to collect, 1-4 (default 1). Each needs its own link. Ask the user how many when they say photos without a number.",
       "type": "integer",
       "minimum": 1,
-      "maximum": 4,
-      "description": "How many photos to collect, 1-4 (default 1). Each needs its own link."
+      "maximum": 4
      },
      "self_upload": {
-      "type": "boolean",
-      "description": "true when you will POST the files yourself (you can read them and run shell commands)."
+      "description": "true when you will POST the files yourself (you can read them and run shell commands): the upload card then says you are uploading them instead of asking the user to pick them.",
+      "type": "boolean"
      }
     }
    }

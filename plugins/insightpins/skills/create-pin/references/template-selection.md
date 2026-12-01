@@ -31,7 +31,8 @@ October 2026 and chosen here from their descriptions, not yet tested.
   `portrait` photo. A landscape photo goes best in a `panel` template whose `best_photo` is
   `landscape` (such as `split-horizontal`), a square one in a `panel` template whose `best_photo` is
   `square` (such as `recipe-card`, `minimal-clean` or `bold-title`). `multi` templates take several
-  photos of any shape.
+  photos of any shape; `photo_slots` says how many boxes, so pick one whose count matches the
+  photos the user has.
 
 - **Busy photo** (lots of detail behind where text would go): choose a template that puts text on a
   solid band or panel (`photo_area: "panel"`, such as `split-horizontal`, `image-focus`,

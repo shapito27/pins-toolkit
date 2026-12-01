@@ -169,8 +169,9 @@ then continue once it's connected. You can still draft the copy without it.
    `preview_url`, a sample image of it (sample text and photo, palette ocean-breeze): when the user
    wants to choose a template themselves, give them a few of these links.
    `list_templates` marks templates with no photo (`uses_photo: false`) and collage templates that
-   take extra photos (`uses_extra_images: true`, up to 3 in `additional_image_urls`). Use extra
-   photos only with those templates, and only photos that clearly belong together.
+   take extra photos (`uses_extra_images: true`, up to 3 in `additional_image_urls`; `photo_slots`
+   says how many boxes it has). Use extra photos only with those templates, and only photos that
+   clearly belong together.
    For an uploaded photo there are no `image_details`: the upload result gives its `width` and
    `height`, so judge its shape from those.
    When the user gives several photos, use all of them or ask before leaving one out, and never say
