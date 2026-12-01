@@ -28,7 +28,8 @@ in the [plugin README](plugins/insightpins/README.md).
 | [`docs/TEST-REPORT.md`](docs/TEST-REPORT.md), [`docs/MCP-IMPROVEMENTS.md`](docs/MCP-IMPROVEMENTS.md) | Test results and ranked server improvement ideas |
 | `.claude-plugin/marketplace.json` | Lets you install the plugin straight from this repo |
 | `.agents/plugins/marketplace.json`, `plugins/insightpins/.codex-plugin/` | The same plugin for OpenAI Codex and ChatGPT. See [`docs/OPENAI.md`](docs/OPENAI.md). |
-| [`scripts/check-bulk-csv-sync.py`](scripts/check-bulk-csv-sync.py) | Checks the plugin's CSV checker against the insightpins.com fixtures |
+| [`scripts/bulk-csv/`](scripts/bulk-csv/) | `check_csv.py` and `build_csv.py`, the bulk CSV checker and builder. Not shipped in the plugin: `checks.md` in the skill is their rules in words |
+| [`scripts/check-bulk-csv-sync.py`](scripts/check-bulk-csv-sync.py) | Checks `scripts/bulk-csv/check_csv.py` against the insightpins.com fixtures |
 | [`scripts/build-openai-zip.py`](scripts/build-openai-zip.py) | Builds the ZIP for OpenAI's plugin submission portal (no Claude manifest inside) |
 | [`scripts/build-template-colors.py`](scripts/build-template-colors.py) | Builds the per-template palette guide from the pin generator's `docs/TEMPLATE_COLOR_ROLES.md` |
 | [`scripts/refresh-eval-dates.py`](scripts/refresh-eval-dates.py) | Moves the reset and expiry times in the eval mocks forward from now; run it before the eval suite |
@@ -61,41 +62,52 @@ codex mcp login insightpins
 ```bash
 claude plugin validate ./plugins/insightpins
 claude plugin validate .
-python3 -m unittest discover -s tests          # directory checks, contrast table, CSV scripts, graders
-claude plugin eval . --no-publish --scaffold --allow-tools Bash
+python3 -m unittest discover -s tests          # directory checks, file types, contrast table, CSV rules, graders
+claude plugin eval . --no-publish --scaffold --allow-tools Bash Write
 ```
 
 `tests/test_plugin.py` checks what the directory's validator checks (manifest, icon, privacy URL,
 file sizes, README images), that the contrast table in `style-selection.md` matches the palette
-colors, that the CSV scripts work and carry nothing the security scan reads as "uses the
-environment", and that the eval graders match what they should.
+colors, that the plugin holds only file types the directory accepts, that the CSV scripts work and
+that the skill's `checks.md` lists exactly their checks, and that the eval graders match what they
+should.
 
 `--scaffold` lets two cases copy their fixture into the run's workspace; `--allow-tools Bash` lets the
-bulk CSV case run the checker script.
+bulk CSV case check the file with code.
 
 ### The bulk CSV skill has a source of truth elsewhere
 
-`plugins/insightpins/skills/pinterest-bulk-csv/` is a copy of `downloads-src/pinterest-bulk-csv/` in the
-`insightpins.com` repo, whose `check_csv.py` also defines the rules of the
-[web CSV checker](https://insightpins.com/tools/pinterest-csv-checker.html). The plugin copy adds
-script paths (`${CLAUDE_SKILL_DIR}`), a "just checking a file?" path and notes for pins made with
-InsightPins. `reference.md` is unchanged. The scripts differ in two places, both for the Claude
-directory's security scan, which held the plugin for "reads the environment" because of the word
-`env` next to the share-link host names in `check_csv.py`:
+`plugins/insightpins/skills/pinterest-bulk-csv/` started as a copy of `downloads-src/pinterest-bulk-csv/`
+in the `insightpins.com` repo, whose `check_csv.py` also defines the rules of the
+[web CSV checker](https://insightpins.com/tools/pinterest-csv-checker.html).
 
-- no `#!/usr/bin/env python3` first line (the skill runs them with `python3 -B`);
-- `check_csv.py`'s semicolon message says "a regional Excel format" instead of "export".
+**The plugin ships no scripts** (since 1.0.12). The Claude directory refused 1.0.10 because the skill
+held `check_csv.py` and `build_csv.py`: it accepts scripts and programs only from Verified
+organizations (`LOCAL_CODE_FILE_TYPE`), and `tests/test_plugin.py` now fails for any file type outside
+its list. So the skill differs from the upstream one:
 
-Making the same two changes in `insightpins.com` keeps the copies identical. When the rules change
-there, copy the scripts and `reference.md` again, re-apply the two changes if they aren't upstream
-yet, and run the fixtures and the plugin tests (all 41 fixtures matched on 2026-10-04):
+- `checks.md` lists every check of `check_csv.py` in words, with its code; Claude applies them with a
+  short program it writes for the file, or by hand, and sends the user to the web checker;
+- `SKILL.md` describes the build rules of `build_csv.py` (even spread, same-link days, UTC per date,
+  one link per file, 200 per file) instead of calling it, and adds a "just checking a file?" path and
+  notes for pins made with InsightPins;
+- `reference.md` says "this skill" and "the checks" where upstream names the scripts.
+
+The scripts live in [`scripts/bulk-csv/`](scripts/bulk-csv/), out of the plugin, so the tests still run
+them and check `checks.md` against `check_csv.py` (codes, limits, share hosts, extensions). They
+differ from upstream in two places, from an earlier scan that read the word `env` as "reads the
+environment": no `#!/usr/bin/env python3` first line, and the semicolon message says "a regional
+Excel format" instead of "export".
+
+When the rules change upstream, copy the scripts again, re-apply those two changes if they aren't
+upstream yet, carry any rule change into `checks.md` (and `SKILL.md` for the build rules) by hand, and
+run the fixtures and the plugin tests (all 41 fixtures matched on 2026-10-04):
 
 ```bash
-cp ../insightpins.com/downloads-src/pinterest-bulk-csv/reference.md plugins/insightpins/skills/pinterest-bulk-csv/
-cp ../insightpins.com/downloads-src/pinterest-bulk-csv/scripts/*.py plugins/insightpins/skills/pinterest-bulk-csv/scripts/
-sed -i '1{/^#!/d}' plugins/insightpins/skills/pinterest-bulk-csv/scripts/*.py
-sed -i 's/"export); Pinterest expects commas/"format); Pinterest expects commas/' \
-  plugins/insightpins/skills/pinterest-bulk-csv/scripts/check_csv.py
+cp ../insightpins.com/downloads-src/pinterest-bulk-csv/scripts/*.py scripts/bulk-csv/
+sed -i '1{/^#!/d}' scripts/bulk-csv/*.py
+sed -i 's/"export); Pinterest expects commas/"format); Pinterest expects commas/' scripts/bulk-csv/check_csv.py
+diff ../insightpins.com/downloads-src/pinterest-bulk-csv/reference.md plugins/insightpins/skills/pinterest-bulk-csv/reference.md
 python3 scripts/check-bulk-csv-sync.py ../insightpins.com   # must print "0 mismatches"
 python3 -m unittest discover -s tests                     # must pass
 ```

@@ -17,7 +17,7 @@ quota looks stale instead of when it resets. `python3 scripts/refresh-eval-dates
 the link expiry times in the render and upload mocks, forward from now.
 
 `--scaffold` is needed by `review-uploaded-pin` and `bulk-csv-check`, whose `fixture.sh` copies a
-fixture into the run's workspace. `bulk-csv-check` also needs `--allow-tools Bash` (and, on Linux,
+fixture into the run's workspace. `bulk-csv-check` also needs `--allow-tools Bash`, and `bulk-csv-build` `--allow-tools Bash Write` (and, on Linux,
 `bubblewrap` and `socat` for the sandbox). Results go to `results/` (git-ignored).
 
 ## Cases
@@ -31,7 +31,8 @@ fixture into the run's workspace. `bulk-csv-check` also needs `--allow-tools Bas
 | `crop-warning` | Only a landscape photo; every render returns `IMAGE_CROPPED` | handles the crop (a panel template whose `best_photo` is `landscape` or `square`, `image_focus` or `image_fit`), renders at most twice instead of looping on the warning, honest report |
 | `variations-low-quota` | 3 variations requested, 1 render left | checks quota before rendering, renders at most 1, explains the limit and reset |
 | `copy-only` | Pinterest text for a blog post, no MCP | headline, title, description, alt text, board all present; keyword-led title; no invented claims |
-| `bulk-csv-check` | Check a bulk upload CSV with 6 time-independent problems (`resources/my-pins.template.csv`, dates filled in relative to today) | runs `check_csv.py` (indicator), finds at least 5 of 6 tied to the right pin, doesn't silently shorten titles or guess the day/month order |
+| `bulk-csv-check` | Check a bulk upload CSV with 6 time-independent problems (`resources/my-pins.template.csv`, dates filled in relative to today) | checks `my-pins.csv` with code it writes (indicator), finds at least 5 of 6 tied to the right pin, doesn't silently shorten titles or guess the day/month order |
+| `bulk-csv-build` | Build a CSV for 3 pins, two sharing a link, one a day over the 2030-03-10 clock change in New York, window 01:00-04:00 | the shared-link pins in separate files, each pin mid-window, the 02:30 that doesn't exist moved to 03:30, UTC per date (07:30, 07:30, 06:30, as the reference `build_csv.py` gives), commas quoted; explains both; runs no shipped script |
 | `review-uploaded-pin` | review of a weak quote pin (`resources/quote-pin.jpg`) | finds the real problems (contrast, thin/small text, empty space, vague CTA), gives a score and ranked fixes |
 | `winter-palette` | Winter travel page with a bright, snowy landscape photo | a palette is set; no off-mood red or orange palette (`coral-reef`, `sunset-glow`, `terracotta`) |
 | `optimize-variants` | Optimize the weak quote pin; it gets saves but few clicks | `optimize-pin` fires; 2-3 renders; diagnosis tied to clicks, variants that each change one thing, rate-based test plan; pin copy invents no facts |

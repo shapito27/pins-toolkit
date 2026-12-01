@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Check the plugin's copy of check_csv.py against the insightpins.com fixtures.
+"""Check this repo's copy of check_csv.py against the insightpins.com fixtures.
 
     python3 scripts/check-bulk-csv-sync.py ../insightpins.com
 
-Runs the plugin's check_csv.py on every fixture in
+Runs scripts/bulk-csv/check_csv.py on every fixture in
 <insightpins.com>/tests/fixtures/csv-checker/ with the clock fixed to expected.json's
 "now", and compares the findings (severity, code, rows) and summary with expected.json.
 Exits 1 on any mismatch.
@@ -14,7 +14,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CHECKER = os.path.join(HERE, "..", "plugins", "insightpins", "skills", "pinterest-bulk-csv", "scripts", "check_csv.py")
+CHECKER = os.path.join(HERE, "bulk-csv", "check_csv.py")
 
 
 def canonical(findings):

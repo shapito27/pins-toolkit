@@ -19,7 +19,7 @@ from datetime import date, timedelta
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 PLUGIN = os.path.join(ROOT, "plugins", "insightpins")
 SKILLS = os.path.join(PLUGIN, "skills")
-CSV_SCRIPTS = os.path.join(SKILLS, "pinterest-bulk-csv", "scripts")
+CSV_SCRIPTS = os.path.join(ROOT, "scripts", "bulk-csv")
 STYLE_GUIDE = os.path.join(SKILLS, "create-pin", "references", "style-selection.md")
 EVALS = os.path.join(ROOT, "evals")
 MCP_TOOL = "mcp__plugin_insightpins_insightpins__"
@@ -446,6 +446,49 @@ class PluginFilesTest(unittest.TestCase):
             self.assertLess(os.path.getsize(path), 256 * KIB, f"too big: {rel}")
             self.assertNotIn(os.path.basename(path), (".DS_Store", "Thumbs.db", ".gitattributes"))
             self.assertNotIn("__MACOSX", rel)
+
+    def test_only_file_types_the_directory_accepts(self):
+        # The directory refuses scripts, programs and other files outside its list unless the
+        # organization is Verified (LOCAL_CODE_FILE_TYPE refused 1.0.10 for two .py files).
+        # Allowed: Markdown, text, JSON, YAML and PNG/JPEG/GIF/WebP/ICO images, plus the LICENSE;
+        # nothing starting with #!, and no CLAUDE.md or AGENTS.md.
+        allowed = (".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico")
+        for path in plugin_files():
+            rel = os.path.relpath(path, PLUGIN)
+            name = os.path.basename(path)
+            self.assertTrue(name.lower().endswith(allowed) or name == "LICENSE", f"file type: {rel}")
+            self.assertNotIn(name.lower(), ("claude.md", "claude.local.md", "agents.md"), rel)
+            with open(path, "rb") as f:
+                self.assertNotEqual(f.read(2), b"#!", f"starts with #!: {rel}")
+
+    def test_bulk_csv_skill_ships_no_scripts(self):
+        skill = os.path.join(SKILLS, "pinterest-bulk-csv")
+        self.assertFalse(os.path.exists(os.path.join(skill, "scripts")))
+        for name in ("SKILL.md", "reference.md", "checks.md"):
+            text = read(os.path.join(skill, name))
+            for word in ("check_csv", "build_csv", "CLAUDE_SKILL_DIR", "scripts/"):
+                self.assertNotIn(word, text, f"{name}: {word}")
+        self.assertIn("https://insightpins.com/tools/pinterest-csv-checker.html",
+                      read(os.path.join(skill, "SKILL.md")))
+
+    def test_bulk_csv_checks_match_the_checker(self):
+        # checks.md is check_csv.py's rules in words: the same codes, limits, hosts and extensions.
+        checks = read(os.path.join(SKILLS, "pinterest-bulk-csv", "checks.md"))
+        source = read(os.path.join(CSV_SCRIPTS, "check_csv.py"))
+        codes = set(re.findall(r'"((?:file|header|row|title|media|thumb|board|desc|link|date)\.[a-z_]+)"', source))
+        documented = set(re.findall(r"`([a-z]+\.[a-z_]+)`", checks)) - {"www."}
+        documented = {c for c in documented if not c.endswith((".com", ".ms", ".gl"))}
+        self.assertEqual(documented, codes)
+        spec = importlib.util.spec_from_file_location("check_csv", os.path.join(CSV_SCRIPTS, "check_csv.py"))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        for host in module.SHARE_HOSTS:
+            self.assertIn(host.removeprefix("www."), checks, host)
+        for ext in module.IMAGE_EXT + module.VIDEO_EXT:
+            self.assertIn(f"`{ext}`", checks, ext)
+        for number in (module.MAX_ROWS, module.MAX_TITLE, module.MAX_DESCRIPTION, module.HORIZON_DAYS):
+            self.assertIn(str(number), checks, number)
+        self.assertIn(",".join(module.HEADER), checks)
 
     def test_readme_word_count(self):
         text = re.sub(r"```.*?```", "", read(os.path.join(PLUGIN, "README.md")), flags=re.S)
