@@ -374,7 +374,6 @@ class OpenAIManifestTest(unittest.TestCase):
         self.assertEqual(self.openai["skills"], "./skills/")
         self.assertEqual(self.openai["mcpServers"], "./.mcp.json")
         paths = [self.openai["skills"], self.openai["mcpServers"], self.ui["logo"], self.ui["composerIcon"]]
-        paths += self.ui["screenshots"]
         for path in paths:
             self.assertTrue(path.startswith("./"), path)
             self.assertNotIn("..", path.split("/"), path)
@@ -391,6 +390,8 @@ class OpenAIManifestTest(unittest.TestCase):
         for prompt in self.ui["defaultPrompt"]:
             self.assertEqual(prompt, prompt.strip())
             self.assertLessEqual(len(prompt), 128)
+        # The portal refuses a manifest with screenshots ("Remove `interface.screenshots`", 2026-12-01).
+        self.assertNotIn("screenshots", self.ui)
         # A ZIP with app references can't be submitted.
         self.assertNotIn("apps", self.openai)
         self.assertFalse(os.path.exists(os.path.join(PLUGIN, ".app.json")))

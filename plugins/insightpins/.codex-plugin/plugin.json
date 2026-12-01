@@ -44,10 +44,6 @@
       "Check my Pinterest bulk upload CSV"
     ],
     "composerIcon": "./assets/logo.png",
-    "logo": "./assets/logo.png",
-    "screenshots": [
-      "./assets/example-pins.jpg",
-      "./assets/before-after.jpg"
-    ]
+    "logo": "./assets/logo.png"
   }
 }

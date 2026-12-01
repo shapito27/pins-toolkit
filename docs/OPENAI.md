@@ -83,7 +83,9 @@ skills-only version first: OpenAI can't add an MCP server to a plugin submitted 
 4. **Submit for review**, complete the attestations. Feedback comes by email; after approval,
    select **Publish plugin**.
 
-Listing limits (tested in `OpenAIManifestTest`): display name and short description 30 characters
+The portal refuses a manifest with `interface.screenshots` ("Invalid plugin package ... Remove
+`interface.screenshots` from the plugin manifest", 2026-12-01, the first 1.0.13 ZIP), so there is
+none; the README keeps its images. Listing limits (tested in `OpenAIManifestTest`): display name and short description 30 characters
 each, long description 4000, up to 3 starter prompts of 128 characters. The website, support,
 privacy and terms URLs must be HTTPS.
 
