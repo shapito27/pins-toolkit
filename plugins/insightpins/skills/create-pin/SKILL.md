@@ -163,6 +163,8 @@ then continue once it's connected. You can still draft the copy without it.
      3. What you can do now: use an image they send (a zoomed-in screenshot or their own photo),
         the screenshot as it is (if the page has one, with small text), or a text-only pin.
      4. Ask which they want. Don't render anything until they answer, not even the text-only pin.
+     Write these as a normal reply in your own words, not as four numbered headings, and give your
+     own reasons (for example, each render uses one of their daily renders), never "the skill says".
      Never draw photo-led subjects (food, rooms, places, physical products): ask for a photo or go
      text-only. On a page that isn't about software, skip a stray screenshot like any other text
      image.
