@@ -119,9 +119,10 @@ then continue once it's connected. You can still draft the copy without it.
    - **Never use an image with a `hint`** (such as `author`, `logo`, `promo`, `banner` or
      `infographic`; the list can grow; except `screenshot`, see below): the server marks images that are probably not a photo for
      the pin and lists them after the real ones. This beats every other rule here, including the photo shape: a portrait author headshot is not
-     a pin photo. If only hinted images are left (even `primary_image`), ask the user for a photo or
-     use a template with `uses_photo: false`. On a software, tool or feature page, don't render yet:
-     follow "No image that works" below first.
+     a pin photo. If only hinted images are left (even `primary_image`):
+     - on a software, tool or feature page, don't render anything, not even a text-only pin: follow
+       "No image that works" below;
+     - on any other page, ask the user for a photo or use a template with `uses_photo: false`.
    - Skip photos whose `alt` or file name points to text or a person rather than the subject:
      "infographic", "chart", "before and after", "quote", author headshots and logos
      (the server doesn't catch them all).
@@ -136,7 +137,7 @@ then continue once it's connected. You can still draft the copy without it.
      and not the category's own photos. They are about other parts of the shop: don't use one. If
      you can read the page yourself, look in it for the category's banner or its product photos;
      otherwise ask the user for a photo.
-   - **No image that works? Consider a mockup.** Two cases, both covered by
+   - **No image that works? Recommend a mockup.** Two cases, both covered by
      [references/ui-mockups.md](references/ui-mockups.md):
      - *Software screenshots are their own case.* When the page is about an app, tool, extension or
        dashboard and the image is a screenshot of its interface (its `alt` or file name says
@@ -149,13 +150,24 @@ then continue once it's connected. You can still draft the copy without it.
        concept card can stand in for the photo. A mockup of a screen needs a real screen to copy:
        with none, it is a concept card from the page's text, never an invented interface.
 
-     In short: if you can build an image, say in one line why the page's images won't work and
-     that you are making a mockup from the page's real labels and numbers, and build it without
-     waiting. If you can't (or a step of the build is refused), say a mockup would work best,
-     offer an image from the user, the screenshot as it is (if the page has one) or a text-only
-     pin, and wait for the answer before rendering. Never draw
-     photo-led subjects (food, rooms, places, physical products): ask for a photo or go text-only. On a
-     page that isn't about software, skip a stray screenshot like any other text image.
+     If you can build an image, say in one line why the page's images won't work and that you are
+     making a mockup from the page's real labels and numbers, and build it without waiting.
+     **If you can't build one** (no file and browser tools here, or a step of the build is
+     refused), your reply has four parts, in this order, and then you stop:
+     1. Why the page's images won't work, naming them (its share banner, a logo, an author photo,
+        a screenshot whose text would be unreadable).
+     2. The recommendation, in so many words: "A simple mockup of [the feature, the app screen or
+        the idea] would work best for this pin", and how they can get one: ask again in an app
+        where you can run code (Claude Code or Cowork), or make one themselves and upload it.
+        Saying only that you can't build a mockup here is not a recommendation.
+     3. What you can do now: use an image they send (a zoomed-in screenshot or their own photo),
+        the screenshot as it is (if the page has one, with small text), or a text-only pin.
+     4. Ask which they want. Don't render anything until they answer, not even the text-only pin.
+     Write these as a normal reply in your own words, not as four numbered headings, and give your
+     own reasons (for example, each render uses one of their daily renders), never "the skill says".
+     Never draw photo-led subjects (food, rooms, places, physical products): ask for a photo or go
+     text-only. On a page that isn't about software, skip a stray screenshot like any other text
+     image.
    - If a page gives no `image_details` (older responses), judge by file name: a size like
      `689x1024` hints at orientation, and `.gif`, `pixel`, `logo` or `200x200` mean skip.
    **Match the photo to the template:** `list_templates` gives each template's `photo_area`
@@ -244,7 +256,10 @@ then continue once it's connected. You can still draft the copy without it.
    guessed `image_focus`. See "Free fixes" in `render-warnings.md`. Check the new preview before you
    say a fix worked.
 
-10. **Report** (keep it short):
+10. **Report** (keep it short). Where the app shows the pin in a card (ChatGPT does), the card
+    already shows the image, its links, the template, palette and font and the expiry: don't repeat
+    them; say in a sentence what you made, then give the photo note and the ready-to-paste copy
+    below. Everywhere else:
     - the image link from the latest render and its `edit_url` (opens the pin on insightpins.com
       for editing without using a render);
     - template, palette and font used;

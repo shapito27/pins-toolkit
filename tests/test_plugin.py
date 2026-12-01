@@ -363,7 +363,8 @@ class OpenAIManifestTest(unittest.TestCase):
     def test_matches_the_claude_manifest(self):
         for key in ("name", "version", "description", "author", "homepage", "repository", "license", "keywords"):
             self.assertEqual(self.openai.get(key), self.claude.get(key), key)
-        self.assertEqual(self.ui["displayName"], self.claude["displayName"])
+        # The display names differ on purpose: OpenAI refused a name with a third-party trademark
+        # ("InsightPins for Pinterest", 2026-10-26), the Claude listing keeps "for Pinterest".
         self.assertEqual(self.ui["privacyPolicyURL"], self.claude["privacyPolicyUrl"])
         self.assertEqual(self.ui["termsOfServiceURL"], self.claude["termsOfServiceUrl"])
         self.assertEqual(self.ui["supportURL"], self.claude["supportUrl"])
@@ -395,6 +396,21 @@ class OpenAIManifestTest(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(PLUGIN, ".app.json")))
         self.assertEqual(png_size(os.path.join(PLUGIN, self.ui["logo"])),
                          png_size(os.path.join(PLUGIN, ".claude-plugin", "icon.png")))
+
+    def test_no_trademark_in_openai_names(self):
+        # OpenAI review refuses a name or short description that uses another company's trademark.
+        names = [self.ui["displayName"], self.ui["shortDescription"]]
+        for name in sorted(n for n in os.listdir(SKILLS) if not n.startswith(".")):
+            text = read(os.path.join(SKILLS, name, "agents", "openai.yaml"))
+            names.append(re.search(r'(?m)^  display_name: "([^"]+)"$', text).group(1))
+        submission = json.loads(read(os.path.join(ROOT, "docs", "chatgpt-app-submission.json")))["app_info"]
+        names += [submission["display_name"], submission["subtitle"]]
+        for text in names:
+            self.assertNotRegex(text, r"(?i)pinterest|chatgpt|openai|\bclaude\b", text)
+        self.assertEqual(submission["display_name"], self.ui["displayName"])
+        self.assertEqual(submission["subtitle"], self.ui["shortDescription"])
+        self.assertIn("not affiliated with or endorsed by Pinterest", self.ui["longDescription"])
+        self.assertIn("not affiliated with or endorsed by Pinterest", submission["description"])
 
     def test_marketplace(self):
         market = json.loads(read(os.path.join(ROOT, ".agents", "plugins", "marketplace.json")))

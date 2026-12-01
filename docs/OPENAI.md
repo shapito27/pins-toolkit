@@ -94,6 +94,30 @@ privacy and terms URLs must be HTTPS.
 - Server changes are scanned daily (or Rescan). Changed tools that pass go live on their own; a
   flagged tool keeps its last approved definition until it's approved.
 
+### Rejected on 2026-10-26, and what changed (1.0.13)
+
+The review email gave two reasons:
+
+1. **"Your plugin name and/or description implies affiliation with ... another third party, or uses
+   potentially trademarked terms."** The listing was `InsightPins for Pinterest`, subtitle
+   `Pinterest pins from any link`. Now: name `Pin Maker by InsightPins` and subtitle
+   `Pin images from any link` (OpenAI listing only; the Claude listing keeps its name), the
+   `pinterest-bulk-csv` skill shows as `Bulk Upload CSV`, and both descriptions end with "not
+   affiliated with or endorsed by Pinterest". Pinterest stays in the descriptions only as
+   descriptive use. `test_no_trademark_in_openai_names` keeps it out of the names.
+2. **"One or more of your test cases did not produce correct results ... on both ChatGPT web and
+   mobile."** The expected outputs had fallen behind the server: since server 0.15-0.22 ChatGPT
+   shows a pin card, an upload card and a template card, and the server tells the model not to
+   repeat what a card shows, while the expected outputs asked for the links and names in the reply
+   and, for the photo case, a request to report the upload (the card now posts it). The
+   `create-pin` report step also listed the links unconditionally, against the server's card
+   rule, so a run could go either way. Now the expected outputs describe the cards (with the
+   text-only fallback), and `create-pin` says not to repeat what a card shows.
+
+Before resubmitting: run all five test prompts and the three negative ones in ChatGPT **web and
+mobile** with the reviewer account, and check each against `chatgpt-app-submission.json`. Rescan
+the MCP server in the portal first (it showed "MCP status is unavailable").
+
 ### Hint choices to be ready to defend
 
 OpenAI reads `openWorldHint` as "changes something public or outside the app". Two tools set it
