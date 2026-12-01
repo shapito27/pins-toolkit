@@ -64,8 +64,12 @@ page's images won't work on a pin and that you are making a mockup instead, say 
 without waiting for an answer. Stop and ask first only when you don't have real labels and numbers
 for it. The user can still ask for the screenshot or their own photo afterwards.
 
-**If you can't build one:** say a mockup would work best, then offer what can be done and wait
-for the answer:
+**If you can't build one:** recommend it anyway. Say in so many words that a mockup would work
+best ("A simple mockup of the scheduling screen would work best for this pin"), and how the user
+can get one: ask again in an app where you can run code and a browser (Claude Code or Cowork), or
+make one themselves and upload it. "I can't build a mockup here" on its own is not a
+recommendation. Then offer what can be done now and wait for the answer, rendering nothing in the
+meantime, not even a text-only pin:
 
 1. **An image from the user**: a closer screenshot (one part of the screen, zoomed in so a few big
    words or numbers fill it, portrait or square) or a photo of their own. They upload it as in
@@ -82,8 +86,8 @@ without asking again and without building a mockup.
 
 You can build a mockup only when you can write a file, run a headless browser to turn an HTML page
 into a PNG, and read the PNG to check it (Claude Code and Cowork usually can; a chat without code
-tools can't). If you can't, don't promise one: say a mockup would work best and offer the three
-choices above. Never say a mockup was made when it wasn't, and never describe one as if it were on
+tools can't). If you can't, don't promise one: recommend it and say how to get one, then offer
+the three choices above, as in "Recommend the mockup, then build it". Never say a mockup was made when it wasn't, and never describe one as if it were on
 the pin.
 
 If a step fails after you said you were making one (writing the file is refused, there is no
