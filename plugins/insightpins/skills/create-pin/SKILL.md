@@ -290,7 +290,9 @@ then continue once it's connected. You can still draft the copy without it.
       missing (a website, a connected Pinterest account, or an account no site uses): give the user
       its setup links and say they set it up on the website themselves. Don't try to do it for them.
     - Then call `schedule_pin` with the pin's `render_id`, the `site_id` (and a `board_id`, or leave
-      it out for the site's default board), `link` (the destination link above) and `when`:
+      it out for the site's default board), the ready-to-paste copy from step 10 as `title` (the
+      Pinterest title, not the on-image headline; at most 100 characters), `description` (at most
+      800) and `alt_text` (at most 500), `link` (the destination link above) and `when`:
       `{ "kind": "slot" }` for the site's next free posting time, or a time the user gives as
       `{ "kind": "manual", "local": "YYYY-MM-DDTHH:mm" }` on the site's clock. A site with
       `has_posting_times: false` has no slots: ask the user for a time.

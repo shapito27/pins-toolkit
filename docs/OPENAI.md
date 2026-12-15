@@ -134,19 +134,21 @@ the MCP server in the portal first (it showed "MCP status is unavailable").
 
 ### Hint choices to be ready to defend
 
-OpenAI reads `openWorldHint` as "changes something public or outside the app". Two tools set it
+OpenAI reads `openWorldHint` as "changes something public or outside the app". Five tools set it
 to `true`, which matches the MCP meaning the Claude directory uses:
 
 - `extract_url` reads a public web page. It's read-only, so the hint doesn't add a confirmation.
 - `render_pin` hosts the pin at an unlisted link anyone with the link can open for 7 days. It
-  never posts to Pinterest.
+  never posts to Pinterest. ChatGPT may ask the user to confirm each render because of it. If
+  reviewers ask for `false`, change it on the server; the Claude listing doesn't depend on it.
+- `upload_attached_image` downloads the attachment from the file link ChatGPT passes; the photo
+  stays on InsightPins at an unlisted link.
 - `get_scheduling_setup` reads the board names and username live from the user's own Pinterest
   account (read-only). `schedule_pin` only makes or updates a draft in the user's InsightPins
   schedule; the draft reaches Pinterest after the user approves it on the website, which is why it
   is open-world but not destructive. Both are listed only where the server's `MCP_SCHEDULING` is
   `all` (or `admins` for admin accounts): with `off` the scheduling test case can't pass, so check
-  it before submitting. ChatGPT may ask the user to confirm each render because of it. If
-  reviewers ask for `false`, change it on the server; the Claude listing doesn't depend on it.
+  it before submitting.
 
 Until it's approved, anyone can install the plugin in Codex from this repo with the commands in
 the [README](../README.md#try-it).
