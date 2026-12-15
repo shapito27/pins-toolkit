@@ -722,7 +722,8 @@ class McpMocksTest(unittest.TestCase):
         names = sorted(t["name"] for t in tools)
         self.assertEqual(names, sorted(["extract_url", "list_templates", "preview_templates", "list_styles", "get_quota",
                                         "render_pin", "upload_image", "upload_attached_image",
-                                        "create_upload_link", "get_upload"]))
+                                        "create_upload_link", "get_upload",
+                                        "get_scheduling_setup", "schedule_pin", "list_scheduled_pins"]))
         render = next(t for t in tools if t["name"] == "render_pin")["inputSchema"]["properties"]
         self.assertIn("auto", render["image_focus"]["anyOf"][0]["enum"])
         self.assertEqual((render["overlay_strength"]["minimum"], render["overlay_strength"]["maximum"]),
@@ -1112,6 +1113,19 @@ class McpFeaturesTest(unittest.TestCase):
         self.assertIn("doesn't clear the warning", warnings)
         self.assertIn("`site_name_palettes`", read(os.path.join(SKILLS, "pin-design", "SKILL.md")))
         self.assertIn("`SITE_NAME_FAINT`", read(os.path.join(SKILLS, "optimize-pin", "SKILL.md")))
+
+    def test_scheduling_drafts(self):
+        """Server 0.32 (MCP_SCHEDULING=all): scheduling makes drafts the user approves on the website."""
+        create = read(os.path.join(SKILLS, "create-pin", "SKILL.md"))
+        for text in ("`get_scheduling_setup`", "`schedule_pin`", "`approve_url`",
+                     "Never open it yourself or approve on their behalf", "never schedule in a loop",
+                     "without tracking"):
+            self.assertIn(text, create)
+        submission = json.loads(read(os.path.join(ROOT, "docs", "chatgpt-app-submission.json")))
+        for tool in ("get_scheduling_setup", "schedule_pin", "list_scheduled_pins"):
+            self.assertIn(tool, submission["tools"])
+        self.assertIn("schedule_pin", submission["test_cases"][2]["tools_triggered"])
+        self.assertIn("nothing is posted to Pinterest until the user approves", submission["app_info"]["description"])
 
     def test_skills_use_readable_palettes_and_hints(self):
         create = read(os.path.join(SKILLS, "create-pin", "SKILL.md"))

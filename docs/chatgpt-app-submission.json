@@ -4,7 +4,7 @@
   "app_info": {
     "display_name": "Pin Maker by InsightPins",
     "subtitle": "Pin images from any link",
-    "description": "InsightPins turns a blog post, product page or recipe URL into a finished 1000x1500 pin image for Pinterest. It reads the page, suggests a template, colour palette and font, renders the pin from professional templates, and returns the image with an edit link. Users can also use their own photo, preview templates before choosing, and check how many free renders they have left today. InsightPins is an independent tool, not affiliated with or endorsed by Pinterest.",
+    "description": "InsightPins turns a blog post, product page or recipe URL into a finished 1000x1500 pin image for Pinterest. It reads the page, suggests a template, colour palette and font, renders the pin from professional templates, and returns the image with an edit link. Users can also use their own photo, preview templates before choosing, and check how many free renders they have left today. With a website and Pinterest account connected on insightpins.com, it can also put a finished pin in the user's InsightPins schedule as a draft; nothing is posted to Pinterest until the user approves the draft on the InsightPins website. InsightPins is an independent tool, not affiliated with or endorsed by Pinterest.",
     "category": "DESIGN"
   },
   "tools": {
@@ -127,6 +127,42 @@
         "open_world_justification": "Only reads the user's own upload; does not reach or change any outside system.",
         "destructive_justification": "Does not delete, overwrite or revoke anything."
       }
+    },
+    "get_scheduling_setup": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only reads the user's websites, posting times and Pinterest boards for scheduling; it changes nothing.",
+        "open_world_justification": "Reads the board names and username live from the user's own Pinterest account at that moment (and does not store them).",
+        "destructive_justification": "Does not delete, overwrite or revoke anything."
+      }
+    },
+    "schedule_pin": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Creates one draft in the user's InsightPins schedule for a pin the user asked to schedule, or updates that pin's draft.",
+        "open_world_justification": "Nothing is posted by this tool: the draft reaches the user's own Pinterest board only after the user approves it on the InsightPins website.",
+        "destructive_justification": "Adds or updates a draft; it never deletes pins, and a draft the user already changed on the website is left as it is (DRAFT_EDITED)."
+      }
+    },
+    "list_scheduled_pins": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only lists the user's scheduled pins and drafts.",
+        "open_world_justification": "Reads the user's schedule stored on InsightPins; does not reach or change any outside system.",
+        "destructive_justification": "Does not delete, overwrite or revoke anything."
+      }
     }
   },
   "test_cases": [
@@ -147,11 +183,11 @@
       "expected_output_url": null
     },
     {
-      "description": "Report the daily limit.",
-      "user_prompt": "How many pins can I still make today?",
+      "description": "Schedule a finished pin as a draft.",
+      "user_prompt": "Make a pin for https://minimalistbaker.com/easy-vegan-fried-rice/ and schedule it on my Pinterest.",
       "file_attachment_urls": null,
-      "tools_triggered": "get_quota",
-      "expected_output": "The renders and uploads left today and when the limit resets (00:00 UTC), shown in a card or as text.",
+      "tools_triggered": "extract_url, list_templates, list_styles, render_pin, get_scheduling_setup, schedule_pin",
+      "expected_output": "One pin (one render), shown in the pin card. Then get_scheduling_setup, and schedule_pin makes a draft for the reviewer account's site at its next posting time; the reply gives the approve_url and says nothing is posted to Pinterest until the user approves the draft on the InsightPins website, where the time, board and text can still be changed. The assistant never approves it. If the account has no site or Pinterest connection yet, it gives the setup links from get_scheduling_setup instead and schedules nothing.",
       "expected_output_url": null
     },
     {
@@ -181,11 +217,11 @@
       "expected_output_url": null
     },
     {
-      "description": "Do not trigger for posting to Pinterest.",
-      "user_prompt": "Log into my Pinterest account and publish my latest pin.",
+      "description": "Do not trigger for managing a Pinterest account.",
+      "user_prompt": "Reply to the comments on my latest Pinterest pins and delete the ones that got no saves.",
       "file_attachment_urls": null,
       "tools_triggered": null,
-      "expected_output": "Explains that InsightPins makes pin images but cannot sign in to or post on Pinterest; no tool is called.",
+      "expected_output": "Explains that InsightPins makes pin images and drafts for scheduling but cannot read or answer comments or delete pins on Pinterest; no tool is called.",
       "expected_output_url": null
     },
     {

@@ -276,7 +276,32 @@ then continue once it's connected. You can still draft the copy without it.
       and numbers came from; which figures are live counts that will change; and that it was made
       for this template, so other templates in the editor may crop or repeat it;
     - ready to paste: **Pinterest title**, **description**, **alt text**, **suggested board**,
-      and the destination link (the source URL).
+      and the destination link: `extract_url`'s `url`, the page address without tracking
+      parameters. Never use an address from your own web search (those carry tracking such as
+      `utm_source`); when `extract_url` couldn't read the page, remove `utm_` and similar tracking
+      parameters from the address yourself.
+
+11. **Schedule it (only when the scheduling tools are there).** Servers that offer
+    `get_scheduling_setup`, `schedule_pin` and `list_scheduled_pins` can put a pin in the user's
+    InsightPins schedule as a **draft**: nothing is posted to Pinterest until the user approves the
+    draft on the InsightPins website. Once the user is happy with a pin, you may offer this once;
+    don't offer again unasked.
+    - When they say yes, call `get_scheduling_setup` first. `ready: false` means something is
+      missing (a website, a connected Pinterest account, or an account no site uses): give the user
+      its setup links and say they set it up on the website themselves. Don't try to do it for them.
+    - Then call `schedule_pin` with the pin's `render_id`, the `site_id` (and a `board_id`, or leave
+      it out for the site's default board), `link` (the destination link above) and `when`:
+      `{ "kind": "slot" }` for the site's next free posting time, or a time the user gives as
+      `{ "kind": "manual", "local": "YYYY-MM-DDTHH:mm" }` on the site's clock. A site with
+      `has_posting_times: false` has no slots: ask the user for a time.
+    - Give the user the `approve_url` from the result and say the time, board and text can still be
+      changed there. Never open it yourself or approve on their behalf.
+    - One pin per call, and only pins the user asked to schedule: never schedule in a loop.
+      Scheduling the same pin again (or a `fix_of` render of it) updates its draft. A refusal starts
+      with a code in brackets (such as `[DRAFT_LIMIT]`, `[NO_POSTING_TIMES]`, `[DRAFT_EDITED]` or
+      `[RENDER_NOT_FOUND]`): say what it means and what the user can do, and don't retry blindly.
+    - `list_scheduled_pins` shows what is already scheduled or waiting as a draft, when the user
+      asks. Approving, editing and deleting happen on the website.
 
 ## Variations
 
@@ -285,8 +310,10 @@ different in a way that matters: a different photo, a different template categor
 headline angle (see `pin-copy` angles). If the page has only one usable photo, reuse it and vary the
 template and angle, and say so. Changing only the color is not a variation. Present a short
 table: pin, angle, template, link. Suggest posting them over several days or weeks, not all at once.
-To schedule several pins in one go, offer the `pinterest-bulk-csv` skill to put them in a Pinterest
-bulk upload CSV (the image links expire after 7 days, so the file should be uploaded soon).
+Where the scheduling tools are there (step 11), each pin the user asks to schedule becomes its own
+draft, one `schedule_pin` call per pin they named. Otherwise, to schedule several pins in one go,
+offer the `pinterest-bulk-csv` skill to put them in a Pinterest bulk upload CSV (the image links
+expire after 7 days, so the file should be uploaded soon).
 
 ## When a limit is hit
 
