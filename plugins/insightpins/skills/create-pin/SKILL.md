@@ -281,15 +281,20 @@ then continue once it's connected. You can still draft the copy without it.
       `utm_source`); when `extract_url` couldn't read the page, remove `utm_` and similar tracking
       parameters from the address yourself.
 
+    In both cases, where the scheduling tools are there (step 11), end with one line offering to put
+    the pin in the user's InsightPins schedule as a draft, which they approve on the website.
+
 11. **Schedule it (only when the scheduling tools are there).** Servers that offer
     `get_scheduling_setup`, `schedule_pin` and `list_scheduled_pins` can put a pin in the user's
     InsightPins schedule as a **draft**: nothing is posted to Pinterest until the user approves the
-    draft on the InsightPins website. Once the user is happy with a pin, you may offer this once;
-    don't offer again unasked.
+    draft on the InsightPins website. Offer this once, in one line at the end of the report (step
+    10); don't offer again unasked.
     - When they say yes, call `get_scheduling_setup` first. `ready: false` means something is
       missing (a website, a connected Pinterest account, or an account no site uses): give the user
-      its setup links and say they set it up on the website themselves. Don't try to do it for them.
-    - Then call `schedule_pin` with the pin's `render_id`, the `site_id` (and a `board_id`, or leave
+      its `setup_links.start` link (the website page that shows what is missing) and say they set it
+      up on the website themselves. Don't try to do it for them.
+    - Then call `schedule_pin` with the `render_id` of the pin already made (the latest render of
+      it; never render it again just to schedule it), the `site_id` (and a `board_id`, or leave
       it out for the site's default board), the ready-to-paste copy from step 10 as `title` (the
       Pinterest title, not the on-image headline; at most 100 characters), `description` (at most
       800) and `alt_text` (at most 500), `link` (the destination link above) and `when`:
@@ -297,7 +302,11 @@ then continue once it's connected. You can still draft the copy without it.
       `{ "kind": "manual", "local": "YYYY-MM-DDTHH:mm" }` on the site's clock. A site with
       `has_posting_times: false` has no slots: ask the user for a time.
     - Give the user the `approve_url` from the result and say the time, board and text can still be
-      changed there. Never open it yourself or approve on their behalf.
+      changed there. Never open it yourself or approve on their behalf. Approving schedules the pin:
+      it is posted at the time shown, not at once.
+    - When the user says they approved it, call `list_scheduled_pins` to check before you answer:
+      status `scheduled` means approved (it posts at `local_time`), `draft` means not approved yet,
+      so give the `approve_url` again.
     - One pin per call, and only pins the user asked to schedule: never schedule in a loop.
       Scheduling the same pin again (or a `fix_of` render of it) updates its draft. A refusal starts
       with a code in brackets (such as `[DRAFT_LIMIT]`, `[NO_POSTING_TIMES]`, `[DRAFT_EDITED]` or

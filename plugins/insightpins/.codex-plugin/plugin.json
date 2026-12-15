@@ -1,6 +1,6 @@
 {
   "name": "insightpins",
-  "version": "1.0.15",
+  "version": "1.0.16",
   "description": "Create, review and optimize Pinterest pins from any article, product or recipe URL, and build or check Pinterest bulk upload CSV files. Renders 1000x1500 pins from InsightPins templates and applies pin design and copywriting best practices.",
   "author": {
     "name": "InsightPins",
@@ -101,7 +101,7 @@
         "commerce_description": "InsightPins does not sell products or process payments in ChatGPT. It makes pin images within a free daily limit."
       },
       "publication": {
-        "release_notes": "1.0.15: schedule a finished pin as a draft in the user's InsightPins schedule (nothing is posted to Pinterest until the user approves it on the InsightPins website). The skills follow the latest server: they match the number of photos to a collage's photo boxes and report repeated photos, use the earlier upload when the same photo is sent twice, keep the site name readable on pins for the user's own site, give the destination link without tracking parameters, and describe photo uploads in their own words."
+        "release_notes": "1.0.16: after a finished pin, offer once to schedule it as a draft; schedule the pin already made without rendering it again; when the user says they approved a draft, check its status before answering. 1.0.15: schedule a finished pin as a draft in the user's InsightPins schedule (nothing is posted to Pinterest until the user approves it on the InsightPins website). The skills follow the latest server: they match the number of photos to a collage's photo boxes and report repeated photos, use the earlier upload when the same photo is sent twice, keep the site name readable on pins for the user's own site, give the destination link without tracking parameters, and describe photo uploads in their own words."
       }
     }
   }

@@ -1121,6 +1121,11 @@ class McpFeaturesTest(unittest.TestCase):
                      "Never open it yourself or approve on their behalf", "never schedule in a loop",
                      "without tracking"):
             self.assertIn(text, create)
+        # 1.0.16 (server 0.32.6): offer once in the report, schedule the pin already made, check an approval.
+        for text in ("end with one line offering", "never render it again just to schedule it",
+                     "When the user says they approved it, call `list_scheduled_pins`"):
+            self.assertIn(text, create)
+        self.assertNotIn("you may offer", create)
         submission = json.loads(read(os.path.join(ROOT, "docs", "chatgpt-app-submission.json")))
         for tool in ("get_scheduling_setup", "schedule_pin", "list_scheduled_pins"):
             self.assertIn(tool, submission["tools"])
