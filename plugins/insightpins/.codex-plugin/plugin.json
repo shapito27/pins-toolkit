@@ -1,6 +1,6 @@
 {
   "name": "insightpins",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "description": "Create, review and optimize Pinterest pins from any article, product or recipe URL, and build or check Pinterest bulk upload CSV files. Renders 1000x1500 pins from InsightPins templates and applies pin design and copywriting best practices.",
   "author": {
     "name": "InsightPins",
@@ -101,7 +101,7 @@
         "commerce_description": "InsightPins does not sell products or process payments in ChatGPT. It makes pin images within a free daily limit."
       },
       "publication": {
-        "release_notes": "1.0.13: listed as Pin Maker by InsightPins (no third-party trademark in the name); the review test cases describe ChatGPT's pin, upload and template cards; the create-pin skill no longer repeats what a card already shows."
+        "release_notes": "1.0.15: the skills follow the latest InsightPins server: they match the number of photos to a collage's photo boxes and report repeated photos, use the earlier upload when the same photo is sent twice, keep the site name readable on pins for the user's own site (site_name_palettes and the SITE_NAME_FAINT warning), and describe photo uploads in their own words. Since 1.0.13: listed as Pin Maker by InsightPins, and the review test cases describe ChatGPT's pin, upload and template cards."
       }
     }
   }

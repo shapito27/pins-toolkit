@@ -92,6 +92,18 @@
         "destructive_justification": "Adds a new photo and never replaces or removes existing ones."
       }
     },
+    "upload_attached_image": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Stores a photo the user attached to the chat and chose to use in a pin on InsightPins for 7 days, and counts one upload against the daily limit.",
+        "open_world_justification": "Downloads the attachment from the temporary file link ChatGPT passes to the tool; the photo stays on InsightPins at an unlisted link and is not published or sent to any other service.",
+        "destructive_justification": "Adds a new photo and never replaces or removes existing ones."
+      }
+    },
     "create_upload_link": {
       "annotations": {
         "readOnlyHint": false,
