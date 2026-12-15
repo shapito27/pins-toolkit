@@ -144,12 +144,12 @@
       "annotations": {
         "readOnlyHint": false,
         "openWorldHint": true,
-        "destructiveHint": false
+        "destructiveHint": true
       },
       "justifications": {
         "read_only_justification": "Creates one draft in the user's InsightPins schedule for a pin the user asked to schedule, or updates that pin's draft.",
         "open_world_justification": "Nothing is posted by this tool: the draft reaches the user's own Pinterest board only after the user approves it on the InsightPins website.",
-        "destructive_justification": "Adds or updates a draft; it never deletes pins, and a draft the user already changed on the website is left as it is (DRAFT_EDITED)."
+        "destructive_justification": "Calling it again for the same pin replaces that draft's time, board and text, and a draft the user approves is posted publicly to their Pinterest board. It never deletes pins, and a draft the user already changed on the website is left as it is (DRAFT_EDITED)."
       }
     },
     "list_scheduled_pins": {

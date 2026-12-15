@@ -146,7 +146,9 @@ to `true`, which matches the MCP meaning the Claude directory uses:
 - `get_scheduling_setup` reads the board names and username live from the user's own Pinterest
   account (read-only). `schedule_pin` only makes or updates a draft in the user's InsightPins
   schedule; the draft reaches Pinterest after the user approves it on the website, which is why it
-  is open-world but not destructive. Both are listed only where the server's `MCP_SCHEDULING` is
+  is open-world. It is also destructive (server 0.32.4): a repeat call replaces the draft, and
+  OpenAI's tool scan held it as `destructiveHint: false` on 2026-12-15 ("material loss or a
+  hard-to-reverse change"). Both are listed only where the server's `MCP_SCHEDULING` is
   `all` (or `admins` for admin accounts): with `off` the scheduling test case can't pass, so check
   it before submitting.
 
