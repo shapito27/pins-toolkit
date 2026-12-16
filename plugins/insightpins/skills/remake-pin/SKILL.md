@@ -48,6 +48,8 @@ works about that pin's style and fixes what doesn't.
 
 7. **Render** with `render_pin` and check the preview. Re-render only for real defects, through
    `fix_of` when the fix is only the palette, text sizes or photo crop (free; see `create-pin`).
+   If `render_pin` lists a `plugin_skill` argument, pass `plugin_skill: "remake-pin"` on every call,
+   fixes included (it changes nothing in the pin); leave it out when the tool does not list it.
 
 8. **Report**:
    - image link and `edit_url`; template, palette and font used;
