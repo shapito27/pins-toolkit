@@ -277,12 +277,18 @@ InsightPins schedule as a draft the user approves on the website, and gives the 
 without tracking parameters. It is also the OpenAI ZIP 1.0.15 (`OPENAI.md`), approved by OpenAI on
 2026-12-15.
 
-1.0.16 (same branch, also held) follows server 0.32.6 after a ChatGPT test: `create-pin` ends the
+1.0.16 (merged once the appeal was decided) follows server 0.32.6 after a ChatGPT test: `create-pin` ends the
 report with a one-line offer to schedule the pin (1.0.15 said "may offer once the user is happy",
 and ChatGPT never offered), schedules the pin already made without rendering it again, and checks
 `list_scheduled_pins` when the user says they approved a draft. It also carries PR #28: the
 rendering skills pass `plugin_skill` to `render_pin` (server 0.33.0) when the tool lists it. It is
 also the OpenAI ZIP 1.0.16.
+
+1.0.17 follows server 0.33.1: when the user says they approved a draft, `create-pin` checks
+`list_scheduled_pins` with the `site_id`, and with `from` and `to` around the draft's time when it
+is more than 14 days ahead (the default window). `draft` means not approved yet; any other status
+means approved (1.0.16 named only `scheduled`, which a pin whose time has passed no longer has).
+It is also the OpenAI ZIP 1.0.17.
 
 ## Listing copy (for reference)
 
