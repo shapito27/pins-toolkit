@@ -1114,6 +1114,15 @@ class McpFeaturesTest(unittest.TestCase):
         self.assertIn("`site_name_palettes`", read(os.path.join(SKILLS, "pin-design", "SKILL.md")))
         self.assertIn("`SITE_NAME_FAINT`", read(os.path.join(SKILLS, "optimize-pin", "SKILL.md")))
 
+    def test_not_affiliated_with_pinterest(self):
+        """The 1.0.14 appeal: the name leads with Pinterest, so every description says we aren't affiliated."""
+        line = "InsightPins is not affiliated with, endorsed by or sponsored by Pinterest."
+        for path in (os.path.join(ROOT, "plugins", "insightpins", ".claude-plugin", "plugin.json"),
+                     os.path.join(ROOT, "plugins", "insightpins", ".codex-plugin", "plugin.json")):
+            self.assertIn(line, json.loads(read(path))["description"], path)
+        marketplace = json.loads(read(os.path.join(ROOT, ".claude-plugin", "marketplace.json")))
+        self.assertIn(line, marketplace["plugins"][0]["description"])
+
     def test_scheduling_drafts(self):
         """Server 0.32 (MCP_SCHEDULING=all): scheduling makes drafts the user approves on the website."""
         create = read(os.path.join(SKILLS, "create-pin", "SKILL.md"))
