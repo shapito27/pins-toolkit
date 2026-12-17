@@ -280,7 +280,9 @@ without tracking parameters. It is also the OpenAI ZIP 1.0.15 (`OPENAI.md`), app
 1.0.16 (same branch, also held) follows server 0.32.6 after a ChatGPT test: `create-pin` ends the
 report with a one-line offer to schedule the pin (1.0.15 said "may offer once the user is happy",
 and ChatGPT never offered), schedules the pin already made without rendering it again, and checks
-`list_scheduled_pins` when the user says they approved a draft. It is also the OpenAI ZIP 1.0.16.
+`list_scheduled_pins` when the user says they approved a draft. It also carries PR #28: the
+rendering skills pass `plugin_skill` to `render_pin` (server 0.33.0) when the tool lists it. It is
+also the OpenAI ZIP 1.0.16.
 
 ## Listing copy (for reference)
 

@@ -1141,6 +1141,19 @@ class McpFeaturesTest(unittest.TestCase):
         self.assertIn("schedule_pin", submission["test_cases"][2]["tools_triggered"])
         self.assertIn("nothing is posted to Pinterest until the user approves", submission["app_info"]["description"])
 
+    def test_rendering_skills_name_themselves(self):
+        """Server 0.33.0: render_pin plugin_skill. Every skill that renders passes its own name, only when the tool lists it."""
+        rendering = sorted(
+            name for name in os.listdir(SKILLS)
+            if "`render_pin`" in read(os.path.join(SKILLS, name, "SKILL.md"))
+        )
+        self.assertEqual(rendering, ["create-pin", "optimize-pin", "remake-pin"])
+        for name in rendering:
+            text = " ".join(read(os.path.join(SKILLS, name, "SKILL.md")).split())
+            self.assertIn(f'`plugin_skill: "{name}"` on every call, fixes included', text, name)
+            self.assertIn("If `render_pin` lists a `plugin_skill` argument", text, name)  # older servers do not
+            self.assertRegex(name, r"^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$")  # what the server keeps
+
     def test_skills_use_readable_palettes_and_hints(self):
         create = read(os.path.join(SKILLS, "create-pin", "SKILL.md"))
         self.assertIn("`readable_palettes`", create)

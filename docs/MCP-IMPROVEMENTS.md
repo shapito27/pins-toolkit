@@ -61,6 +61,7 @@ Keep these as they are:
 | 28 | `extract_url`: skip site-menu thumbnails, find the category's own images | Images | Observed (2026-10-12) | Medium | S-M | Next |
 | 29 | `image_fit: "contain"` with the image's own edge colour, kept by the editor; "Randomize All" skips templates that can't show the image | Images, website | Observed (2026-10-12) | High for mockups | M | Next |
 | 30 | Website editor: don't fill a template's sample field values into the user's pin | Website | Observed (2026-10-12) | Medium (invented facts) | S | Next |
+| 31 | `render_pin` `plugin_skill`: count pins made with this plugin | Analytics | Inferred (2026-12-16) | Medium (owner's channel report) | S | Built in server 0.33.0 |
 
 "Now" means before or alongside directory submission. "Next" means the first improvement round,
 the biggest quality wins. "Later" means growth features.
@@ -545,6 +546,18 @@ showed their samples: "$29.99" on `price-tag`, "30 min" and "4 servings" on `rec
 **Proposal:** when a pin is opened from an `edit_url` (or whenever the user's own content is
 loaded), leave empty fields empty, as `render_pin` does, and hide the element. A user who downloads
 such a pin publishes an invented price.
+
+### 31. Pins made with this plugin (built, server 0.33.0)
+
+**Inferred (2026-12-16):** on claude.ai and in ChatGPT the plugin's server is the same OAuth
+client and connection as the plain connector, so the server's admin report could not tell pins
+made with the plugin from the rest.
+
+**Built:** `render_pin` takes an optional `plugin_skill` (pin-generator-tool spec
+`2026-12-16-plugin-skill-design.md`). The server keeps a skill-shaped name with the render and drops
+anything else, never refusing the render, and the pin does not change. The plugin change:
+`create-pin`, `optimize-pin` and `remake-pin` pass their own name on every `render_pin` call, only
+when the tool lists the argument, so older servers are unaffected.
 
 ## Suggested order of work
 

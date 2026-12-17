@@ -205,6 +205,9 @@ then continue once it's connected. You can still draft the copy without it.
    line each, unnumbered, best 3-6; if the tool refuses `list_items`, put them in `description`,
    one per line; see `template-selection.md`), `site_name`, `image_url`, and a CTA that fits
    the content ("Get the Recipe", "Read the Guide", "Shop Now", "See the List"; 30 characters max).
+   If `render_pin` lists a `plugin_skill` argument, pass `plugin_skill: "create-pin"` on every call,
+   fixes included: it changes nothing in the pin and tells InsightPins the pin was made with this
+   plugin. Older servers do not list it; then leave it out.
    **Set the text size on the first render**; the template default (100) is usually too small at
    thumbnail size. Use `text_size: "auto"`: it fits the title to its area (never smaller than
    normal) and keeps the other text at its size. It can't be combined with `title_size`. Use a number
