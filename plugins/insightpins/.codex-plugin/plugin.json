@@ -1,7 +1,7 @@
 {
   "name": "insightpins",
-  "version": "1.0.14",
-  "description": "Create, review and optimize Pinterest pins from any article, product or recipe URL, and build or check Pinterest bulk upload CSV files. Renders 1000x1500 pins from InsightPins templates and applies pin design and copywriting best practices.",
+  "version": "1.0.16",
+  "description": "Create, review and optimize Pinterest pins from any article, product or recipe URL, and build or check Pinterest bulk upload CSV files. Renders 1000x1500 pins from InsightPins templates and applies pin design and copywriting best practices. InsightPins is not affiliated with, endorsed by or sponsored by Pinterest.",
   "author": {
     "name": "InsightPins",
     "url": "https://insightpins.com"
@@ -27,7 +27,7 @@
   "interface": {
     "displayName": "Pin Maker by InsightPins",
     "shortDescription": "Pin images from any link",
-    "longDescription": "Turn any article, product or recipe URL into a finished 1000x1500 Pinterest pin with InsightPins templates, colour palettes and fonts, plus a ready-to-paste Pinterest title, description and alt text. Review and score existing pins, remake a pin you like for your own content, make A/B variants of an underperforming pin, and build or check the CSV file for Pinterest's free bulk upload. InsightPins is an independent tool, not affiliated with or endorsed by Pinterest.",
+    "longDescription": "Turn any article, product or recipe URL into a finished 1000x1500 Pinterest pin with InsightPins templates, colour palettes and fonts, plus a ready-to-paste Pinterest title, description and alt text. Review and score existing pins, remake a pin you like for your own content, make A/B variants of an underperforming pin, and build or check the CSV file for Pinterest's free bulk upload. With a website and Pinterest account connected on insightpins.com, it can also put a finished pin in the user's InsightPins schedule as a draft; nothing is posted to Pinterest until the user approves the draft on the InsightPins website. InsightPins is an independent tool, not affiliated with or endorsed by Pinterest.",
     "developerName": "InsightPins",
     "category": "Creativity",
     "capabilities": [
@@ -64,10 +64,10 @@
               "expected_behavior": "A card shows the recipe templates as thumbnails, each with its name and a Use button (where cards are not shown, one contact-sheet image of them); no pin is rendered and no render is used."
             },
             {
-              "description": "Report the daily limit.",
-              "prompt": "How many pins can I still make today?",
-              "tools_triggered": "get_quota",
-              "expected_behavior": "The renders and uploads left today and when the limit resets (00:00 UTC), shown in a card or as text."
+              "description": "Schedule a finished pin as a draft.",
+              "prompt": "Make a pin for https://minimalistbaker.com/easy-vegan-fried-rice/ and schedule it on my Pinterest.",
+              "tools_triggered": "extract_url, list_templates, list_styles, render_pin, get_scheduling_setup, schedule_pin",
+              "expected_behavior": "One pin (one render), shown in the pin card. Then get_scheduling_setup, and schedule_pin makes a draft for the reviewer account's site at its next posting time; the reply gives the approve_url and says nothing is posted to Pinterest until the user approves the draft on the InsightPins website, where the time, board and text can still be changed. The assistant never approves it. If the account has no site or Pinterest connection yet, it gives the setup links from get_scheduling_setup instead and schedules nothing."
             },
             {
               "description": "Use the user's own photo.",
@@ -88,8 +88,8 @@
               "prompt": "What's the best time of day to post on Pinterest?"
             },
             {
-              "description": "Do not trigger for posting to Pinterest. Expected: Explains that InsightPins makes pin images but cannot sign in to or post on Pinterest; no tool is called.",
-              "prompt": "Log into my Pinterest account and publish my latest pin."
+              "description": "Do not trigger for managing a Pinterest account. Expected: Explains that InsightPins makes pin images and drafts for scheduling but cannot read or answer comments or delete pins on Pinterest; no tool is called.",
+              "prompt": "Reply to the comments on my latest Pinterest pins and delete the ones that got no saves."
             },
             {
               "description": "Do not trigger for unrelated image work. Expected: Handles or declines the request without InsightPins, since it does not edit photos.",
@@ -101,7 +101,7 @@
         "commerce_description": "InsightPins does not sell products or process payments in ChatGPT. It makes pin images within a free daily limit."
       },
       "publication": {
-        "release_notes": "1.0.13: listed as Pin Maker by InsightPins (no third-party trademark in the name); the review test cases describe ChatGPT's pin, upload and template cards; the create-pin skill no longer repeats what a card already shows."
+        "release_notes": "1.0.16: after a finished pin, offer once to schedule it as a draft; schedule the pin already made without rendering it again; when the user says they approved a draft, check its status before answering; the rendering skills name themselves on render_pin where the server takes it (plugin_skill), for usage counts. 1.0.15: schedule a finished pin as a draft in the user's InsightPins schedule (nothing is posted to Pinterest until the user approves it on the InsightPins website). The skills follow the latest server: they match the number of photos to a collage's photo boxes and report repeated photos, use the earlier upload when the same photo is sent twice, keep the site name readable on pins for the user's own site, give the destination link without tracking parameters, and describe photo uploads in their own words."
       }
     }
   }

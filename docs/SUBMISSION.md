@@ -264,6 +264,26 @@ where the server fills in only the address and the token, and the text or the us
 | `UNKNOWN_KEY` x4 | Listing fields, no action needed (as before) |
 | Images and fonts passed without a code check | Nothing to do (as before) |
 
+1.0.14 was then refused because `displayName` changed from the live name to "Pin Generator for
+Pinterest". We appealed, and on 2026-12-16 Anthropic overturned the decision for that version,
+asking for a line in the description that InsightPins isn't affiliated with Pinterest, since the
+name now leads with Pinterest. 1.0.16 adds "InsightPins is not affiliated with, endorsed by or
+sponsored by Pinterest." to the description in both manifests and in `marketplace.json`
+(`test_not_affiliated_with_pinterest` keeps it).
+
+1.0.15 (held until the 1.0.14 appeal is decided, since a push to `main` closes it) adds scheduling
+with server 0.32 and `MCP_SCHEDULING=all`: `create-pin` puts a finished pin in the user's
+InsightPins schedule as a draft the user approves on the website, and gives the destination link
+without tracking parameters. It is also the OpenAI ZIP 1.0.15 (`OPENAI.md`), approved by OpenAI on
+2026-12-15.
+
+1.0.16 (same branch, also held) follows server 0.32.6 after a ChatGPT test: `create-pin` ends the
+report with a one-line offer to schedule the pin (1.0.15 said "may offer once the user is happy",
+and ChatGPT never offered), schedules the pin already made without rendering it again, and checks
+`list_scheduled_pins` when the user says they approved a draft. It also carries PR #28: the
+rendering skills pass `plugin_skill` to `render_pin` (server 0.33.0) when the tool lists it. It is
+also the OpenAI ZIP 1.0.16.
+
 ## Listing copy (for reference)
 
 **Name:** InsightPins

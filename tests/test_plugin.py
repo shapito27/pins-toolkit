@@ -722,7 +722,8 @@ class McpMocksTest(unittest.TestCase):
         names = sorted(t["name"] for t in tools)
         self.assertEqual(names, sorted(["extract_url", "list_templates", "preview_templates", "list_styles", "get_quota",
                                         "render_pin", "upload_image", "upload_attached_image",
-                                        "create_upload_link", "get_upload"]))
+                                        "create_upload_link", "get_upload",
+                                        "get_scheduling_setup", "schedule_pin", "list_scheduled_pins"]))
         render = next(t for t in tools if t["name"] == "render_pin")["inputSchema"]["properties"]
         self.assertIn("auto", render["image_focus"]["anyOf"][0]["enum"])
         self.assertEqual((render["overlay_strength"]["minimum"], render["overlay_strength"]["maximum"]),
@@ -1112,6 +1113,46 @@ class McpFeaturesTest(unittest.TestCase):
         self.assertIn("doesn't clear the warning", warnings)
         self.assertIn("`site_name_palettes`", read(os.path.join(SKILLS, "pin-design", "SKILL.md")))
         self.assertIn("`SITE_NAME_FAINT`", read(os.path.join(SKILLS, "optimize-pin", "SKILL.md")))
+
+    def test_not_affiliated_with_pinterest(self):
+        """The 1.0.14 appeal: the name leads with Pinterest, so every description says we aren't affiliated."""
+        line = "InsightPins is not affiliated with, endorsed by or sponsored by Pinterest."
+        for path in (os.path.join(ROOT, "plugins", "insightpins", ".claude-plugin", "plugin.json"),
+                     os.path.join(ROOT, "plugins", "insightpins", ".codex-plugin", "plugin.json")):
+            self.assertIn(line, json.loads(read(path))["description"], path)
+        marketplace = json.loads(read(os.path.join(ROOT, ".claude-plugin", "marketplace.json")))
+        self.assertIn(line, marketplace["plugins"][0]["description"])
+
+    def test_scheduling_drafts(self):
+        """Server 0.32 (MCP_SCHEDULING=all): scheduling makes drafts the user approves on the website."""
+        create = read(os.path.join(SKILLS, "create-pin", "SKILL.md"))
+        for text in ("`get_scheduling_setup`", "`schedule_pin`", "`approve_url`",
+                     "Never open it yourself or approve on their behalf", "never schedule in a loop",
+                     "without tracking"):
+            self.assertIn(text, create)
+        # 1.0.16 (server 0.32.6): offer once in the report, schedule the pin already made, check an approval.
+        for text in ("end with one line offering", "never render it again just to schedule it",
+                     "When the user says they approved it, call `list_scheduled_pins`"):
+            self.assertIn(text, create)
+        self.assertNotIn("you may offer", create)
+        submission = json.loads(read(os.path.join(ROOT, "docs", "chatgpt-app-submission.json")))
+        for tool in ("get_scheduling_setup", "schedule_pin", "list_scheduled_pins"):
+            self.assertIn(tool, submission["tools"])
+        self.assertIn("schedule_pin", submission["test_cases"][2]["tools_triggered"])
+        self.assertIn("nothing is posted to Pinterest until the user approves", submission["app_info"]["description"])
+
+    def test_rendering_skills_name_themselves(self):
+        """Server 0.33.0: render_pin plugin_skill. Every skill that renders passes its own name, only when the tool lists it."""
+        rendering = sorted(
+            name for name in os.listdir(SKILLS)
+            if "`render_pin`" in read(os.path.join(SKILLS, name, "SKILL.md"))
+        )
+        self.assertEqual(rendering, ["create-pin", "optimize-pin", "remake-pin"])
+        for name in rendering:
+            text = " ".join(read(os.path.join(SKILLS, name, "SKILL.md")).split())
+            self.assertIn(f'`plugin_skill: "{name}"` on every call, fixes included', text, name)
+            self.assertIn("If `render_pin` lists a `plugin_skill` argument", text, name)  # older servers do not
+            self.assertRegex(name, r"^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$")  # what the server keeps
 
     def test_skills_use_readable_palettes_and_hints(self):
         create = read(os.path.join(SKILLS, "create-pin", "SKILL.md"))

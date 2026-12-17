@@ -475,6 +475,127 @@
      "upload_id"
     ]
    }
+  },
+  {
+   "name": "get_scheduling_setup",
+   "description": "Read what the user has set up for scheduling pins on Pinterest: their websites (site id, domain, name, time zone, whether it is verified and paused, has_posting_times: whether it has weekly posting times, without which it takes only a time the user gives), the Pinterest account connected to each (its username), the site's default board and that account's boards (id, name, privacy). Board names and the username are read live from the user's own Pinterest account at this moment and not stored. Call it before schedule_pin, to choose a site_id and a board_id. ready: false means something is missing (missing says what: site, account, or site_account, a connected account no site uses yet) and note says what the user does: give the user the setup_links; the user sets it up on the website themselves, never you. An account whose boards could not be read has boards_problem: NEEDS_RECONNECT (the user connects Pinterest again on the website) or PINTEREST_UNAVAILABLE (try again later). verification says whether a site must be verified to take pins.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "$schema": "http://json-schema.org/draft-07/schema#"
+   }
+  },
+  {
+   "name": "schedule_pin",
+   "description": "Prepare one pin the user asked to schedule as a draft in the user's InsightPins schedule. Nothing is posted to Pinterest until the user approves this draft on the InsightPins website: give the user the approve_url from the result, and never open it yourself or approve on their behalf. One pin per call, and only a pin the user asked to schedule: never schedule pins in a loop or unasked. render_id is a pin you made for this user with render_pin (its image is used as rendered; a PNG over 4.5 MB is refused, so render JPEG). site_id and board_id come from get_scheduling_setup; leave board_id out to use the site's default board. when: { \"kind\": \"slot\" } proposes the site's next free posting time (a site with has_posting_times: false has none: ask the user for a time and use manual, or the call answers NO_POSTING_TIMES); { \"kind\": \"manual\", \"local\": \"YYYY-MM-DDTHH:mm\" } a time on the site's clock (its timezone in get_scheduling_setup), 5 minutes to 90 days ahead. The time is a proposal: the user can change it, the text and the board before approving. link is the page the pin leads to (extract_url's url). Calling it again for the same pin (the same render_id, or a fix_of render of it) updates its draft instead of making another; after the user changed the draft on the website it answers DRAFT_EDITED and changes nothing. At most 10 drafts wait at once and 20 are made a day. Refusals start with a code in brackets, such as [DRAFT_LIMIT], [DRAFT_DAILY_LIMIT], [BOARD_NOT_FOUND], [NO_BOARD], [ALREADY_SCHEDULED], [DRAFT_EDITED], [SITE_NOT_FOUND] or [RENDER_NOT_FOUND] (not one of this user's renders, or its image expired after 7 days: render the pin again).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "render_id": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "The render_id render_pin returned for this pin"
+     },
+     "site_id": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "A site id from get_scheduling_setup"
+     },
+     "board_id": {
+      "description": "A board id from get_scheduling_setup (that site's account). Leave out to use the site's default board",
+      "type": "string",
+      "maxLength": 64
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 400,
+      "description": "The Pinterest pin title, one line, at most 100 characters"
+     },
+     "description": {
+      "description": "The Pinterest pin description, at most 800 characters",
+      "type": "string",
+      "maxLength": 3200
+     },
+     "link": {
+      "type": "string",
+      "maxLength": 2048,
+      "description": "The page the pin links to (an http or https address)"
+     },
+     "alt_text": {
+      "description": "Alt text describing the image, at most 500 characters",
+      "type": "string",
+      "maxLength": 2000
+     },
+     "when": {
+      "anyOf": [
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "slot"
+         }
+        },
+        "required": [
+         "kind"
+        ]
+       },
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "manual"
+         },
+         "local": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "YYYY-MM-DDTHH:mm on the site's clock"
+         }
+        },
+        "required": [
+         "kind",
+         "local"
+        ]
+       }
+      ],
+      "description": "slot: the site's next free posting time; manual: a time on the site's clock"
+     }
+    },
+    "required": [
+     "render_id",
+     "site_id",
+     "title",
+     "link",
+     "when"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#"
+   }
+  },
+  {
+   "name": "list_scheduled_pins",
+   "description": "List the user's scheduled pins and drafts, every status, newest first, at most 50 (truncated says there were more): id, title, status (draft, scheduled, publishing, published, failed, needs_check, missed, exported), when it posts (or posted) in UTC and on the site's clock with its timezone, board_id, made_by (website or assistant) and, for a draft, its approve_url. Optional site_id, and from and to dates (YYYY-MM-DD, both included, at most 62 days; on the site's clock with site_id, else UTC; default today and the next 14 days). Board names are not looked up here. Read only: approving, editing and deleting pins happen on the InsightPins website.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "site_id": {
+      "description": "Only this site (an id from get_scheduling_setup)",
+      "type": "string",
+      "maxLength": 64
+     },
+     "from": {
+      "description": "First day, YYYY-MM-DD",
+      "type": "string",
+      "maxLength": 16
+     },
+     "to": {
+      "description": "Last day, YYYY-MM-DD",
+      "type": "string",
+      "maxLength": 16
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#"
+   }
   }
  ]
 }
