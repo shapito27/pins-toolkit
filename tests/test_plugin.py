@@ -1135,6 +1135,10 @@ class McpFeaturesTest(unittest.TestCase):
                      "When the user says they approved it, call `list_scheduled_pins`"):
             self.assertIn(text, create)
         self.assertNotIn("you may offer", create)
+        # Server 0.33.1: a draft past the 14-day default window, and any status but draft is approved.
+        flat = " ".join(create.split())
+        self.assertIn("lists the next 14 days by default", flat)
+        self.assertIn("any other status means they approved it", flat)
         submission = json.loads(read(os.path.join(ROOT, "docs", "chatgpt-app-submission.json")))
         for tool in ("get_scheduling_setup", "schedule_pin", "list_scheduled_pins"):
             self.assertIn(tool, submission["tools"])

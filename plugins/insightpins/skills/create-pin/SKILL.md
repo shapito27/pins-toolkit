@@ -307,9 +307,12 @@ then continue once it's connected. You can still draft the copy without it.
     - Give the user the `approve_url` from the result and say the time, board and text can still be
       changed there. Never open it yourself or approve on their behalf. Approving schedules the pin:
       it is posted at the time shown, not at once.
-    - When the user says they approved it, call `list_scheduled_pins` to check before you answer:
-      status `scheduled` means approved (it posts at `local_time`), `draft` means not approved yet,
-      so give the `approve_url` again.
+    - When the user says they approved it, call `list_scheduled_pins` to check before you answer,
+      with the `site_id` (it lists the next 14 days by default, so for a draft further ahead pass
+      `from` and `to` around its `local_time`). `draft` means not approved yet, so give the
+      `approve_url` again; any other status means they approved it (`scheduled` posts at
+      `local_time`; for `failed`, `needs_check` or `missed`, the Schedule page on the website says
+      what to do).
     - One pin per call, and only pins the user asked to schedule: never schedule in a loop.
       Scheduling the same pin again (or a `fix_of` render of it) updates its draft. A refusal starts
       with a code in brackets (such as `[DRAFT_LIMIT]`, `[NO_POSTING_TIMES]`, `[DRAFT_EDITED]` or
